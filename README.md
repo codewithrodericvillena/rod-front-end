@@ -2,7 +2,7 @@
 
 **Clean, flat, responsive front ends for Laravel Blade and Bootstrap 5.3.**
 
-A skill for [Claude Code](https://claude.com/claude-code) that plans the design before writing the code, builds it with reusable Blade components, and then measures the finished page against real design rules.
+A skill for AI coding tools, including [Claude Code](https://claude.com/claude-code) and [Google Antigravity](https://antigravity.google). It plans the design before writing the code, builds the page with reusable Blade components, and then measures the finished page against real design rules.
 
 ![The demo page on a desktop and on a phone](docs/main.png)
 
@@ -12,6 +12,7 @@ A skill for [Claude Code](https://claude.com/claude-code) that plans the design 
 - [Features](#features)
 - [Requirements](#requirements)
 - [Install](#install)
+- [Use it with any AI](#use-it-with-any-ai)
 - [Quick start](#quick-start)
 - [Blade components](#blade-components)
 - [Colors and fonts](#colors-and-fonts)
@@ -40,33 +41,61 @@ Most pages look unprofessional for the same few reasons: small text, too many co
 - **Recipes** for landing pages, login, dashboards, tables, product cards, empty states and dark mode.
 - **Readable colors by default.** Pick any color and the theme works out a button and link shade with at least 4.5:1 contrast.
 - **A page audit** that reports small text, long lines, weak contrast, sideways scrolling and more.
+- **Not tied to one AI.** Plain Markdown in the open [Agent Skills](https://agentskills.io) format, with no model-specific features.
 - **Safe to run.** Setup never overwrites a file you already have.
 
 ## Requirements
 
 - Laravel 9.19 or newer, using Vite
 - Node.js 20 or newer
-- Claude Code, to use it as a skill. The setup script, theme and components also work without it.
+- Any AI tool you like. The setup script, theme and components also work without one.
 
 ## Install
 
-Clone it into your skills folder. This works in PowerShell, macOS and Linux:
+Pick your tool and run its command. They work in PowerShell, macOS and Linux.
+
+**Claude Code**, for all your projects:
 
 ```
 git clone https://github.com/codewithrodericvillena/rod-front-end.git "$HOME/.claude/skills/rod-front-end"
 ```
 
-Start a new Claude Code session so the skill is picked up.
-
-To update it later:
+**Google Antigravity** (app, IDE and CLI), for all your projects:
 
 ```
-git -C "$HOME/.claude/skills/rod-front-end" pull
+git clone https://github.com/codewithrodericvillena/rod-front-end.git "$HOME/.gemini/config/skills/rod-front-end"
 ```
+
+**Codex, Cursor, GitHub Copilot, OpenCode, Antigravity and others**, for one project. Run it from the project folder:
+
+```
+git clone https://github.com/codewithrodericvillena/rod-front-end.git .agents/skills/rod-front-end
+```
+
+Start a new session afterwards so the skill is picked up. To update it later, run `git pull` inside the folder you cloned.
+
+If you commit your project to Git, delete the `.git` folder inside the copy first, or Git will treat it as a separate repository.
+
+## Use it with any AI
+
+| Tool | Project folder | Folder for all projects | Tested |
+|---|---|---|---|
+| Claude Code | `.claude/skills` | `~/.claude/skills` | Yes, project folder |
+| Google Antigravity | `.agents/skills` | `~/.gemini/config/skills` | Yes, project folder, with the CLI and Gemini |
+| OpenAI Codex | `.agents/skills` | `~/.agents/skills` | Not yet |
+| GitHub Copilot | `.agents/skills` | `~/.copilot/skills` | Not yet |
+| OpenCode | `.agents/skills` | `~/.config/opencode/skills` | Not yet |
+| Cursor | `.agents/skills` | `~/.cursor/skills` | Not yet |
+
+Folders come from each tool's documentation or the [Skills CLI list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) and can change. If a tool does not find the skill, check its own documentation.
+
+**A tool without skills, or a chat window** such as ChatGPT, Gemini or a local model: attach or paste `SKILL.md` and `references/blade-recipes.md`, then describe your page. The AI gives you the commands and files, and you run them yourself.
+
+Any model can follow the instructions, but stronger models give better pages. [Check the page](#check-a-page) whichever one you use.
 
 ## Quick start
 
-### With Claude Code
+### With an AI tool
 
 Open your Laravel project and describe the page:
 
@@ -76,11 +105,11 @@ Open your Laravel project and describe the page:
 
 > Redesign this dashboard. It looks crowded.
 
-Claude runs the setup the first time, builds the page and checks it.
+The AI runs the setup the first time, builds the page and checks it.
 
 ### By hand
 
-From your Laravel project folder:
+From your Laravel project folder. Change the path if you installed the skill somewhere else:
 
 ```
 node "$HOME/.claude/skills/rod-front-end/scripts/setup.mjs" . --color "belize hole" --font lato --demo
@@ -186,7 +215,7 @@ It cannot judge text on photos or whether a page is beautiful. Look at those you
 
 ```
 rod-front-end/
-├── SKILL.md               Instructions Claude follows
+├── SKILL.md               Instructions the AI follows
 ├── references/
 │   ├── design-rules.md    Every rule, with numbers and reasons
 │   ├── blade-recipes.md   Components and page patterns
@@ -205,6 +234,9 @@ The theme follows Bootstrap 5.3: current Chrome, Edge, Firefox, Safari and Opera
 The demo was tested on Laravel 13 in Chrome-based browsers, at widths from 320 to 2560px. If you find a problem in Safari or Firefox, please open an issue.
 
 ## Troubleshooting
+
+**The AI does not use the skill**
+Start a new session, check that `SKILL.md` is directly inside the `rod-front-end` folder, and name the skill in your request: "Use rod-front-end to...".
 
 **"This is not a Laravel project"**
 Run the command from the folder that contains the `artisan` file.

@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 // Installs the rod-front-end theme into a Laravel (Vite) project. Safe to run twice:
 // it never overwrites a file that already exists.
-// Usage: node setup.mjs [project-folder] [--color "belize hole"|#2980b9] [--font lato] [--demo]
 import { execSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -34,14 +33,35 @@ const stop = (message) => {
     process.exit(1);
 };
 
-const { values, positionals } = parseArgs({
-    allowPositionals: true,
-    options: {
-        color: { type: 'string', default: 'belize hole' },
-        font: { type: 'string', default: 'lato' },
-        demo: { type: 'boolean', default: false },
-    },
-});
+const HELP = `Installs the rod-front-end theme into a Laravel (Vite) project. Never overwrites existing files.
+
+Usage: node setup.mjs [project-folder] [options]
+
+  --color  a "#rrggbb" code or a name (default: belize hole)
+           ${Object.keys(COLORS).join(', ')}
+  --font   ${Object.keys(FONTS).join(', ')} (default: lato)
+  --demo   also add a sample page that shows every component
+  --help   show this text`;
+
+let args;
+try {
+    args = parseArgs({
+        allowPositionals: true,
+        options: {
+            color: { type: 'string', default: 'belize hole' },
+            font: { type: 'string', default: 'lato' },
+            demo: { type: 'boolean', default: false },
+            help: { type: 'boolean', default: false },
+        },
+    });
+} catch (error) {
+    stop(`${error.message}\n\n${HELP}`);
+}
+const { values, positionals } = args;
+if (values.help) {
+    console.log(HELP);
+    process.exit(0);
+}
 
 const project = resolve(positionals[0] ?? '.');
 const assets = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets');

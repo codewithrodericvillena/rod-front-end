@@ -1,6 +1,8 @@
 ---
 name: rod-front-end
 description: Design and build clean, flat, responsive front ends in Laravel Blade with a locally installed Bootstrap 5.3 (never a CDN). Covers typography, one-color palettes, text on images, icons, whitespace, visual hierarchy, UX and conversion. Use this skill whenever the user wants to create, redesign, restyle or fix how a Laravel page looks, including landing pages, login and register forms, dashboards, product pages, navbars, heroes and Blade components, or mentions Blade views, Bootstrap, "make it look professional", "make it responsive", "clean design" or "flat design", even if they do not name the skill. Front end only, not for controllers, migrations or APIs.
+license: MIT
+compatibility: Works with any AI agent or model. The setup script needs Node.js 20+, npm and a Laravel 9.19+ project with Vite.
 ---
 
 # rod-front-end
@@ -16,21 +18,21 @@ Look at the project first: existing layout, colors, logo, views that already wor
 - **Goal**: what the user of the page wants, what the business wants, and where those two overlap. The page serves the overlap.
 - **Primary action**: the one thing a visitor should do. It gets the base color and is repeated down the page.
 - **Reading order**: what they see first, second and third. Sections follow the message, not the database.
-- **Base color**: one. Use the brand's if it has one, otherwise pick from the flat palette in `references/design-rules.md`.
+- **Base color**: one. Use the brand's if it has one, otherwise pick from the flat palette in [design-rules.md](references/design-rules.md).
 - **Typeface**: one. Sans-serif for most sites, serif for storytelling and long reading.
 - **Images**: which photo, and which of the five text-on-image treatments suits it.
 
-For a vague brief, look at two or three sites in the same field (galleries are in `references/resources.md`). Ask why they look good, what they share and how they are built, then use the principles. Never copy their text, images or logo.
+For a vague brief, look at two or three sites in the same field (galleries are in [resources.md](references/resources.md)). Ask why they look good, what they share and how they are built, then use the principles. Never copy their text, images or logo.
 
 ## 2. Set up once per project
 
-If `resources/scss/rod.scss` does not exist, run this from the project folder. The first path is this skill's folder:
+If `resources/scss/rod.scss` does not exist, run [setup.mjs](scripts/setup.mjs) from the project folder. Replace `SKILL_FOLDER` with the full path of the folder that contains this SKILL.md file:
 
 ```
-node <skill-folder>/scripts/setup.mjs . --color "belize hole" --font lato
+node "SKILL_FOLDER/scripts/setup.mjs" . --color "belize hole" --font lato
 ```
 
-`--color` takes a flat color name or a `#rrggbb` code. `--font` takes `lato`, `open-sans`, `raleway`, `montserrat`, `pt-sans`, `cardo`, `merriweather` or `pt-serif`. Add `--demo` to get a sample page showing every component.
+`--color` takes a flat color name or a `#rrggbb` code. `--font` takes `lato`, `open-sans`, `raleway`, `montserrat`, `pt-sans`, `cardo`, `merriweather` or `pt-serif`. Add `--demo` to get a sample page showing every component. `--help` lists everything.
 
 It downloads Bootstrap, Popper, Bootstrap Icons, the font and Sass into the project with npm, adds the theme and the `<x-rod.*>` components, and registers both entry files in the Vite config. It never overwrites an existing file. Everything is served from the project, so pages work offline and without third-party requests.
 
@@ -40,7 +42,7 @@ If the project already has its own Bootstrap build or design system, do not run 
 
 ## 3. Build
 
-Read `references/blade-recipes.md` for the components and for patterns such as login pages, dashboards, tables and pop-ups. Read `references/design-rules.md` when choosing colors, type or image treatments, or when explaining a choice.
+Read [blade-recipes.md](references/blade-recipes.md) for the components and for patterns such as login pages, dashboards, tables and pop-ups. Read [design-rules.md](references/design-rules.md) when choosing colors, type or image treatments, or when explaining a choice.
 
 Reach for things in this order: an `<x-rod.*>` component, a Bootstrap component, Bootstrap utilities, and custom SCSS in `rod.scss` last. Avoid inline styles, ID selectors and `!important`, since they make the next change harder.
 
@@ -75,9 +77,18 @@ Bootstrap 5.3 supports current Chrome, Edge, Firefox, Safari and Opera, plus iOS
 ## 5. Check before saying it is done
 
 1. Run `npm run build`. It must finish without errors.
-2. Open the page in a browser at 320, 375, 768, 1024 and 1440px wide. If no browser is available, say that this was not checked.
-3. At each width, run `scripts/audit.js` in the page (browser tool or console). It measures text size, line length, contrast, overflow, touch targets, labels, headings and CDN files. Fix every problem or explain why it stays.
+2. Open the page in a browser at 320, 375, 768, 1024 and 1440px wide. 
+3. At each width, run [audit.js](scripts/audit.js) in the page (browser tool or console). It measures text size, line length, contrast, overflow, touch targets, labels, headings and CDN files. Fix every problem or explain why it stays.
 4. Look at the page yourself. The audit cannot judge text on photos, hierarchy or beauty. Squint: the first thing that stands out should be the headline or the primary action.
 5. Try the states people forget: validation errors, empty lists, very long names, open mobile menu.
 
 Report what was built, which widths were checked, and any placeholder content the user still has to replace.
+
+## If you are missing a tool
+
+This skill works with any AI model. Do every step you can, and hand the rest to the user instead of skipping it or pretending it was done.
+
+- **Cannot run commands:** give the user the exact setup and build commands, one at a time, and wait for the result before relying on it.
+- **Cannot edit files:** give complete files, each with its path. Never shorten code with "rest stays the same".
+- **Cannot open a browser:** ask the user to open the page, paste `scripts/audit.js` into the console (F12) and send back the result. Until then, say the page is not checked yet.
+- **Cannot read the other files of this skill:** the table in step 3 has the rules that matter most. Ask the user for `references/blade-recipes.md` before using an `<x-rod.*>` component, and do not guess its options.
