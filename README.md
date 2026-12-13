@@ -22,6 +22,7 @@ A skill for [Claude Code](https://claude.com/claude-code) that plans the design 
 - [Browser support](#browser-support)
 - [Troubleshooting](#troubleshooting)
 - [Credits](#credits)
+- [License](#license)
 
 ## Why
 
@@ -227,3 +228,7 @@ Created by [Roderic Villena](https://github.com/codewithrodericvillena).
 The design rules are notes from Jonas Schmedtmann's course *Amazing Web Design in 1 Hour: 25+ Guidelines*, written in my own words. The course slides are not included, and this project is not affiliated with the author.
 
 Built on [Laravel](https://laravel.com), [Bootstrap](https://getbootstrap.com), [Bootstrap Icons](https://icons.getbootstrap.com) and [Fontsource](https://fontsource.org).
+
+## License
+
+[MIT](LICENSE). Free to use, change and share, including in commercial projects, as long as the copyright notice stays.
