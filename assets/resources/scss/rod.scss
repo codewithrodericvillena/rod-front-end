@@ -1,0 +1,217 @@
+// rod-front-end theme: Bootstrap 5.3 restyled with the course rules.
+// Change the color and font in _rod-settings.scss, not here.
+@import "rod-settings";
+@import "bootstrap/scss/functions";
+
+$rod-ink: #2c3e50;  // Midnight Blue: the text color, because pure black is never used
+$rod-soft: #ecf0f1; // Clouds: background of alternate sections
+
+// Darkens the color until text in it is readable (4.5:1) on both light backgrounds.
+@function rod-readable($color) {
+  $result: $color;
+  $weight: 0;
+  @while contrast-ratio($rod-soft, $result) <= 4.5 and $weight < 100 {
+    $weight: $weight + 5;
+    $result: shade-color($color, $weight * 1%);
+  }
+  @return $result;
+}
+
+$rod-strong: rod-readable($rod-base);
+
+// Buttons keep the base color when white or ink text is readable on it.
+$primary: $rod-strong;
+@if contrast-ratio($rod-base, #fff) > 4.5 or contrast-ratio($rod-base, $rod-ink) > 4.5 {
+  $primary: $rod-base;
+}
+
+// Color
+$dark: $rod-ink;
+$light: $rod-soft;
+$body-color: $rod-ink;
+$body-emphasis-color: $rod-ink;
+$body-tertiary-bg: $rod-soft;
+$color-contrast-dark: $rod-ink;
+$link-color: $rod-strong;
+$link-color-dark: tint-color($primary, 60%);
+$btn-close-color: $rod-ink;
+$navbar-light-color: rgba(var(--bs-emphasis-color-rgb), .85);
+
+// Typography: 16px body on phones, 18px from tablets up (set below)
+$font-family-sans-serif: $rod-font;
+$line-height-base: 1.5;
+$headings-line-height: 1.2;
+$headings-font-weight: 700;
+$display-font-weight: $rod-headline-weight;
+$lead-font-size: 1.375rem;
+$lead-font-weight: 400;
+$btn-font-weight: 700;
+// Bootstrap's small text is 12-14px; the course minimum is 15px.
+$small-font-size: .9375em;
+$badge-font-size: .9375em;
+$form-feedback-font-size: $small-font-size;
+
+// Flat shapes with touch targets of at least 44px
+$border-radius: .25rem;
+$border-radius-lg: .375rem;
+$input-btn-padding-y: .625rem;
+$input-btn-padding-x: 1.25rem;
+$input-border-color: #7f8c8d; // Asbestos: Bootstrap's default border is too faint to find the field
+$nav-link-padding-y: .625rem;
+$navbar-toggler-padding-y: .5rem;
+
+// Bootstrap puts half of this on each side: 16px. Column gaps on phones must not be
+// wider than this value, or the page scrolls sideways (see .g-5 below).
+$container-padding-x: 2rem;
+
+@import "bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+:root {
+  --rod-base: #{$rod-base};
+  --rod-strong: #{$rod-strong};
+  --rod-gap: clamp(4rem, 9vw, 7.5rem); // whitespace between sections
+}
+
+[data-bs-theme="dark"] {
+  --rod-strong: #{$link-color-dark};
+}
+
+html {
+  scroll-padding-top: 4rem; // height of the sticky header, so it does not cover anchors
+}
+
+body {
+  overflow-wrap: break-word;
+
+  @include media-breakpoint-up(md) {
+    font-size: 1.125rem;
+  }
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+// 60ch is 71-80 real characters in the eight fonts, inside the 45-90 range.
+main :is(p, li, dd, blockquote) {
+  max-width: 60ch;
+}
+
+main .text-center > :is(p, blockquote) {
+  margin-inline: auto;
+}
+
+// ---- Section: whitespace between sections, groups and elements ----
+.rod-section {
+  padding-block: var(--rod-gap);
+}
+
+.rod-section-head {
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+@include media-breakpoint-down(md) {
+  .g-5,
+  .gx-5 {
+    --bs-gutter-x: #{$container-padding-x};
+  }
+}
+
+// ---- Feature or step ----
+.rod-feature-icon {
+  display: block;
+  margin-bottom: 1rem;
+  color: var(--rod-strong);
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+// ---- Hero: five ways to put text on an image ----
+// Every scrim keeps white text at 4.5:1 or better even over a pure white photo.
+.rod-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: min(80vh, 48rem);
+  min-height: min(80svh, 48rem);
+  overflow: hidden;
+  color: #fff;
+
+  &::before { // overlay: the default
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba($rod-ink, .75);
+    content: "";
+  }
+}
+
+.rod-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rod-hero-content {
+  padding-block: var(--rod-gap);
+}
+
+.rod-hero-copy {
+  max-width: 46rem;
+}
+
+.rod-hero-brand::before {
+  background: rgba(shade-color($rod-strong, 35%), .85);
+}
+
+.rod-hero-text::before,
+.rod-hero-box::before,
+.rod-hero-blur::before,
+.rod-hero-fade::before {
+  content: none;
+}
+
+.rod-hero-box .rod-hero-copy {
+  max-width: 34rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+.rod-hero-blur .rod-hero-media {
+  filter: blur(8px) brightness(.45);
+  transform: scale(1.05); // hides the soft edge that blur leaves
+}
+
+.rod-hero-fade {
+  align-items: end;
+
+  .rod-hero-content {
+    position: relative;
+    padding-block: 8rem 3rem;
+
+    // Dark behind the text, fading out only in the empty 8rem above it.
+    &::before {
+      position: absolute;
+      inset-block: 0;
+      left: 50%;
+      z-index: -1;
+      width: 100vw;
+      background: linear-gradient(to top, rgba($rod-ink, .85), rgba($rod-ink, .75) calc(100% - 8rem), rgba($rod-ink, 0));
+      content: "";
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
