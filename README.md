@@ -80,8 +80,8 @@ If you commit your project to Git, delete the `.git` folder inside the copy firs
 
 | Tool | Project folder | Folder for all projects | Tested |
 |---|---|---|---|
-| Claude Code | `.claude/skills` | `~/.claude/skills` | Yes, project folder |
-| Google Antigravity | `.agents/skills` | `~/.gemini/config/skills` | Yes, project folder, with the CLI and Gemini |
+| Claude Code | `.claude/skills` | `~/.claude/skills` | Yes |
+| Google Antigravity | `.agents/skills` | `~/.gemini/config/skills` | Yes, with the Antigravity CLI |
 | OpenAI Codex | `.agents/skills` | `~/.agents/skills` | Not yet |
 | GitHub Copilot | `.agents/skills` | `~/.copilot/skills` | Not yet |
 | OpenCode | `.agents/skills` | `~/.config/opencode/skills` | Not yet |
