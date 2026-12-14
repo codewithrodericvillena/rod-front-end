@@ -199,6 +199,7 @@ To change them later, edit `resources/scss/_rod-settings.scss`. A new font must 
 | Icons | Recognizable, labelled, and never the star of the page |
 | Whitespace | Between elements, groups and sections, without exaggerating |
 | Conversion | Repeat the main action, name the benefit, ask for little |
+| Work screens | The most-used action is visible without scrolling, on phones and tablets |
 | Honesty | Reviews, deadlines and stock counts must come from real data |
 
 The full set, with the reasons, is in [references/design-rules.md](references/design-rules.md). Fonts, photos, icons and inspiration sites are in [references/resources.md](references/resources.md).

@@ -59,6 +59,7 @@ The rules that matter most:
 | Icons | For features, steps, actions and links. Recognizable, labelled, smaller than the content they support. Icon font (`bi bi-*`), never PNG. |
 | Whitespace | Between elements, more between groups, most between sections. Do not exaggerate: related things must still look related. |
 | Conversion | Repeat the primary action, name the benefit on the button, ask for few fields, show real social proof. |
+| Work screens | On screens people use all day (POS, order lists, dashboards), the most-used action is visible without scrolling on a phone and a tablet. Order choices by how often they are used, not by alphabet. |
 
 **Be honest in the interface.** Urgency, scarcity, reviews, customer counts and logos work because people believe them. Bind them to real data (`$product->stock`, `$offer->ends_at`) and hide them when the data does not support them. Without real data, leave a clearly marked placeholder and tell the user. Never invent a review or a countdown that resets.
 
@@ -80,7 +81,8 @@ Bootstrap 5.3 supports current Chrome, Edge, Firefox, Safari and Opera, plus iOS
 2. Open the page in a browser at 320, 375, 768, 1024 and 1440px wide. 
 3. At each width, run [audit.js](scripts/audit.js) in the page (browser tool or console). It measures text size, line length, contrast, overflow, touch targets, labels, headings and CDN files. Fix every problem or explain why it stays.
 4. Look at the page yourself. The audit cannot judge text on photos, hierarchy or beauty. Squint: the first thing that stands out should be the headline or the primary action.
-5. Try the states people forget: validation errors, empty lists, very long names, open mobile menu.
+5. On a work screen, open it at 375x812 and 1024x768 and do not scroll. If the most-used action is hidden, also behind a fixed bar, move it up. The audit cannot know which action that is; if you do not know either, ask the user.
+6. Try the states people forget: validation errors, empty lists, very long names, open mobile menu.
 
 Report what was built, which widths were checked, and any placeholder content the user still has to replace.
 

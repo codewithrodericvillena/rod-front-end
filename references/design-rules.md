@@ -131,6 +131,11 @@ In practice:
 - Links are `<a>`, actions are `<button>`.
 - Design the empty, loading, error and very-long-content states, not just the perfect one.
 
+**Work screens** are used all day by the same people: a POS, an order list, a dashboard. Here speed matters more than persuasion.
+- The most-used action is visible without scrolling, on a phone and on a tablet. One extra scroll is small once and costly a hundred times a day.
+- Order choices by how often they are used, not by alphabet. In a laundry shop, "Wash and Fold" comes before "Add-ons".
+- Keep that order steady. People learn where a button is, so let the owner choose the order instead of reshuffling it automatically.
+
 ## Inspiration
 
 The secret ingredient is looking at what leading designers do right.
