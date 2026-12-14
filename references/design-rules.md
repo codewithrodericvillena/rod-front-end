@@ -71,9 +71,9 @@ Common associations (they vary by culture, so check for the audience): red is en
 
 Neutrals, for backgrounds and borders and not as a base color: Clouds `#ecf0f1`, Silver `#bdc3c7`, Concrete `#95a5a6`, Asbestos `#7f8c8d`.
 
-In SCSS and CSS: `var(--rod-base)` is the exact base color, for large shapes and decoration. `var(--rod-strong)` is the readable shade, for links, icons and colored text.
+`var(--rod-base)` is the exact base color, for large shapes and decoration. `var(--rod-strong)` is the readable shade, for links, icons and colored text. In the Tailwind theme these are `bg-rod-base` and `text-rod-strong`.
 
-**Note:** never signal something by color alone. Pair red with the word "Error" or an icon. Bootstrap's `success`, `warning` and `danger` colors are for status messages and do not count as extra brand colors.
+**Note:** never signal something by color alone. Pair red with the word "Error" or an icon. Status colors (Bootstrap's `success`, `warning` and `danger`, or `rod-danger` in Tailwind) are for status messages and do not count as extra brand colors.
 
 ## Images
 
@@ -96,7 +96,7 @@ Pick photos that show the real product, place or people. Generic stock handshake
 1. Use icons to list features, or the steps a user follows to reach a goal.
 2. Use icons for actions and links. They must be recognizable, and labelled when there is room.
 3. Icons do not take center stage. They support the text next to them.
-4. Use icon fonts whenever possible. They are vectors, so they stay sharp at any size and take the text color.
+4. Use icon fonts whenever possible. They are vectors, so they stay sharp at any size and take the text color. In React, SVG icons such as Lucide do the same.
 
 **Note:** decorative icons get `aria-hidden="true"`. A button with only an icon needs `aria-label`. Use one icon set per site.
 
@@ -108,7 +108,7 @@ Pick photos that show the real product, place or people. Generic stock handshake
 - Between the sections of the website.
 - But do not exaggerate.
 
-Whitespace describes the invisible relationships between elements: close means related, far means separate. So each level gets clearly more space than the one inside it. In the theme: 16-24px inside a group, 48px between groups (`g-5`), 64-120px between sections (`<x-rod.section>`).
+Whitespace describes the invisible relationships between elements: close means related, far means separate. So each level gets clearly more space than the one inside it. In the theme: 16-24px inside a group, 48px between groups (`g-5` or `gap-12`), 64-120px between sections (the section component).
 
 **Define hierarchy**
 1. Define where the audience should look first.

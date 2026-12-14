@@ -1,4 +1,4 @@
-# Blade recipes
+# Laravel and Bootstrap recipes
 
 All components live in `resources/views/components/rod/` and belong to the project, so edit them freely.
 
@@ -9,7 +9,7 @@ Contents: [Components](#components) | [Landing page](#landing-page) | [Login](#l
 | Component | Props | Slots and notes |
 |---|---|---|
 | `<x-rod.layout>` | `title`, `description` | Slots `nav`, `cta`, `footer`, `head`. Loads the theme. Use once per page. |
-| `<x-rod.hero>` | `image`, `title`, `alt`, `lead`, `treatment`, `heading`, `srcset`, `width`, `height` | Slot holds the buttons. Treatments: `overlay`, `brand`, `box`, `blur`, `fade`, `text`. |
+| `<x-rod.hero>` | `image`, `title`, `alt`, `lead`, `treatment`, `heading`, `srcset`, `width`, `height` | Slot holds the buttons. On a photo, a second button is `btn-outline-light`. Treatments: `overlay`, `brand`, `box`, `blur`, `fade`, `text`. |
 | `<x-rod.section>` | `title`, `lead`, `soft` | Adds the section whitespace. Alternate `soft` sections. |
 | `<x-rod.feature>` | `icon`, `title`, `step` | Put inside a column. `step` adds the number. Pass inline content only. |
 | `<x-rod.field>` | `name`, `label`, `type`, `value`, `help` | Label, old input and validation error included. Other attributes go to the input. |

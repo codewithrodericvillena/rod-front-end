@@ -1,0 +1,281 @@
+/* rod-front-end theme for Tailwind CSS 4: the course rules as tokens and a few classes.
+   The brand color and font are in rod-settings.css. */
+@import "./rod-settings.css";
+
+@theme static {
+  --color-rod-page: #ffffff;
+  --color-rod-soft: #ecf0f1; /* Clouds: background of alternate sections */
+  --color-rod-ink: #2c3e50; /* Midnight Blue: the text color, because pure black is never used */
+  --color-rod-muted: #566573; /* secondary text, still readable on both backgrounds */
+  --color-rod-line: #d5dbdf; /* hairlines */
+  --color-rod-field: #7f8c8d; /* field borders: a fainter one hides where to type */
+  --color-rod-danger: #b03225;
+
+  /* Tailwind's small text is 12 and 14px. The course minimum is 15px. */
+  --text-xs: 0.9375rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+
+  --spacing-rod-gap: clamp(4rem, 9vw, 7.5rem); /* whitespace between sections: py-rod-gap */
+}
+
+@layer base {
+  .dark {
+    --color-rod-page: #16202a;
+    --color-rod-soft: #1f2c38;
+    --color-rod-ink: #ecf0f1;
+    --color-rod-muted: #b4bfc7;
+    --color-rod-line: #34495e;
+    --color-rod-field: #95a5a6;
+    --color-rod-danger: #f5a79d;
+    --color-rod-strong: var(--color-rod-night-strong);
+    --color-rod-primary: var(--color-rod-night-strong);
+    --color-rod-primary-hover: var(--color-rod-night-hover);
+    --color-rod-on-primary: #16202a;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-padding-top: 5rem; /* height of the sticky header, so it does not cover anchors */
+  }
+
+  body {
+    background: var(--color-rod-page);
+    color: var(--color-rod-ink);
+    font-family: var(--font-rod);
+    line-height: 1.5;
+    overflow-wrap: break-word;
+
+    @media (width >= 48rem) {
+      font-size: 1.125rem;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  /* 60ch is 71-80 real characters in the eight fonts, inside the 45-90 range. */
+  main :is(p, li, dd, blockquote) {
+    max-width: 60ch;
+  }
+
+  main .text-center > :is(p, blockquote) {
+    margin-inline: auto;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-rod-strong);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .rod-container {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+  }
+
+  /* Headlines: the bigger they are, the lighter the weight. */
+  .rod-display {
+    font-size: clamp(2.5rem, 1.6rem + 4.2vw, 4.75rem);
+    font-weight: var(--rod-headline-weight);
+  }
+
+  .rod-title {
+    font-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+    font-weight: var(--rod-headline-weight);
+  }
+
+  .rod-lead {
+    font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  }
+
+  .rod-link {
+    color: var(--color-rod-strong);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Buttons: for <button>, <a> and <Link>. At least 44px tall. */
+  .rod-btn,
+  .rod-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    border: 1px solid var(--color-rod-primary);
+    border-radius: 0.25rem;
+    background: var(--color-rod-primary);
+    color: var(--color-rod-on-primary);
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+
+    &:hover {
+      border-color: var(--color-rod-primary-hover);
+      background: var(--color-rod-primary-hover);
+    }
+
+    &:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+  }
+
+  .rod-btn-outline {
+    border-color: var(--color-rod-strong);
+    background: transparent;
+    color: var(--color-rod-strong);
+
+    &:hover {
+      border-color: var(--color-rod-strong);
+      background: var(--color-rod-strong);
+      color: var(--color-rod-page);
+    }
+  }
+
+  .rod-btn-lg {
+    min-height: 3.25rem;
+    padding: 0.75rem 1.75rem;
+    font-size: 1.25rem;
+  }
+
+  .rod-nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+
+    &:is(:hover, [aria-current="page"]) {
+      color: var(--color-rod-strong);
+    }
+  }
+
+  .rod-input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-rod-field);
+    border-radius: 0.25rem;
+    background: var(--color-rod-page);
+    color: var(--color-rod-ink);
+    font-size: max(1rem, 16px); /* smaller text makes iOS zoom in */
+
+    &[aria-invalid="true"] {
+      border-color: var(--color-rod-danger);
+    }
+  }
+
+  /* Hero: ways to put text on an image.
+     Every scrim keeps white text at 4.5:1 or better even over a pure white photo. */
+  .rod-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-height: min(80vh, 48rem);
+    min-height: min(80svh, 48rem);
+    overflow: hidden;
+    color: #ffffff;
+
+    > img,
+    > picture,
+    > picture > img {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  /* On a photo the base color would be dark on dark, so outlines turn white. */
+  .rod-hero:not(.rod-hero-box) {
+    :focus-visible {
+      outline-color: #ffffff;
+    }
+
+    .rod-btn-outline {
+      border-color: #ffffff;
+      color: #ffffff;
+
+      &:hover {
+        background: #ffffff;
+        color: #2c3e50;
+      }
+    }
+  }
+
+  .rod-hero-overlay::before,
+  .rod-hero-brand::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgb(44 62 80 / 0.75);
+    content: "";
+  }
+
+  .rod-hero-brand::before {
+    background: color-mix(in srgb, var(--color-rod-brand) 85%, transparent);
+  }
+
+  .rod-hero-content {
+    padding-block: var(--spacing-rod-gap);
+  }
+
+  .rod-hero-copy {
+    max-width: 46rem;
+  }
+
+  .rod-hero-box .rod-hero-copy {
+    max-width: 34rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    background: var(--color-rod-page);
+    color: var(--color-rod-ink);
+  }
+
+  .rod-hero-blur > :is(img, picture) {
+    filter: blur(8px) brightness(0.45);
+    transform: scale(1.05); /* hides the soft edge that blur leaves */
+  }
+
+  .rod-hero-fade {
+    align-items: end;
+
+    .rod-hero-content {
+      position: relative;
+      padding-block: 8rem 3rem;
+
+      /* Dark behind the text, fading out only in the empty 8rem above it. */
+      &::before {
+        position: absolute;
+        inset-block: 0;
+        left: 50%;
+        z-index: -1;
+        width: 100vw;
+        background: linear-gradient(to top, rgb(44 62 80 / 0.85), rgb(44 62 80 / 0.75) calc(100% - 8rem), rgb(44 62 80 / 0));
+        content: "";
+        transform: translateX(-50%);
+      }
+    }
+  }
+}

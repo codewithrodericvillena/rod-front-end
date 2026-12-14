@@ -97,7 +97,9 @@
     // --- images, icons, forms, headings ---
     for (const img of document.querySelectorAll('img')) {
         if (!img.hasAttribute('alt')) add('Images have alt text', img, img.src);
-        if (!img.hasAttribute('width') || !img.hasAttribute('height')) add('Images have width and height', img, img.src);
+        // An image placed over its parent (a background, or next/image with fill) takes no space, so it cannot shift the page.
+        const inFlow = !['absolute', 'fixed'].includes(getComputedStyle(img).position);
+        if (inFlow && (!img.hasAttribute('width') || !img.hasAttribute('height'))) add('Images have width and height', img, img.src);
         if (img.complete && img.naturalWidth === 0) add('No broken images', img, img.src);
     }
     for (const el of document.querySelectorAll('a, button')) {

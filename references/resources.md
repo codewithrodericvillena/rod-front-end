@@ -31,7 +31,7 @@ Use these to choose and learn. Whatever ends up on the page is downloaded into t
 - [remove.bg](https://www.remove.bg/): background removal. Now redirects to Canva.
 
 ## Icons
-- [Bootstrap Icons](https://icons.getbootstrap.com/): the set this skill installs. Search names here.
+- [Bootstrap Icons](https://icons.getbootstrap.com/) (Laravel) and [Lucide](https://lucide.dev/icons/) (React): the sets this skill installs. Search names here.
 - Alternatives: [Font Awesome](https://fontawesome.com/), [Line Awesome](https://icons8.com/line-awesome), [Ionicons](https://ionic.io/ionicons), [Boxicons](https://boxicons.com/), [Phosphor](https://phosphoricons.com/), [Tabler](https://github.com/tabler/tabler-icons), [Heroicons](https://heroicons.com/), [iconmonstr](https://iconmonstr.com/), [Icons8](https://icons8.com/).
 - [IcoMoon](https://icomoon.io/): build a small custom icon font.
 
@@ -45,6 +45,7 @@ Use these to choose and learn. Whatever ends up on the page is downloaded into t
 
 ## Building
 - [Bootstrap 5.3 docs](https://getbootstrap.com/docs/5.3/) and [Laravel Vite docs](https://laravel.com/docs/vite).
+- [Next.js docs](https://nextjs.org/docs) and [Tailwind CSS docs](https://tailwindcss.com/docs).
 - [MDN HTML](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements), [MDN CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference), [HTML Reference](https://htmlreference.io/), [Codrops CSS Reference](https://tympanus.net/codrops/css_reference/).
 - [Can I Use](https://caniuse.com/): browser support.
 - [HEAD](https://htmlhead.dev/): what belongs in `<head>`.
