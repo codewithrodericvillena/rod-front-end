@@ -10,9 +10,9 @@ use RuntimeException;
 use Symfony\Component\Process\Process;
 use ZipArchive;
 
-// One zip with the whole MySQL or MariaDB database and the private uploads. Works on Linux and Windows.
+// One zip with the whole MySQL or MariaDB database and every uploaded file. Works on Linux and Windows.
 #[Signature('backup:run {--keep=14 : Days to keep old backups} {--path= : Folder to write to, default storage/app/backups}')]
-#[Description('Back up the database and the private uploads to one zip file')]
+#[Description('Back up the database and the uploaded files to one zip file')]
 class BackupRun extends Command
 {
     public function handle(): int
@@ -77,6 +77,20 @@ class BackupRun extends Command
         return $process->getOutput();
     }
 
+    /** @return array<string, string> name in the zip => file on the disk */
+    public static function files(): array
+    {
+        $files = [];
+        foreach (['private', 'public'] as $disk) {
+            $folder = storage_path("app/$disk");
+            foreach (File::isDirectory($folder) ? File::allFiles($folder) : [] as $file) {
+                $files["uploads/$disk/".str_replace('\\', '/', $file->getRelativePathname())] = $file->getPathname();
+            }
+        }
+
+        return $files;
+    }
+
     private static function zip(string $target, string $sql): void
     {
         $zip = new ZipArchive;
@@ -85,9 +99,8 @@ class BackupRun extends Command
         }
         $zip->addFile($sql, 'database.sql');
 
-        $uploads = storage_path('app/private');
-        foreach (File::isDirectory($uploads) ? File::allFiles($uploads) : [] as $file) {
-            $zip->addFile($file->getPathname(), 'uploads/'.str_replace('\\', '/', $file->getRelativePathname()));
+        foreach (self::files() as $name => $path) {
+            $zip->addFile($path, $name);
         }
 
         if (! $zip->close()) {

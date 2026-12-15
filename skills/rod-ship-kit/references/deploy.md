@@ -78,9 +78,9 @@ The cron line above runs everything planned in `routes/console.php`. A queue wor
 
 ## Backups
 
-`php artisan backup:run` writes one zip with the database and the private uploads and removes copies older than 14 days. Schedule it daily. **A backup on the same machine is lost with the machine,** so copy it elsewhere every day; the files hold personal data, so protect that place too. On Linux servers, `spatie/laravel-backup` is a good choice when copies should go straight to cloud storage with a warning by mail.
+`php artisan backup:run` writes one zip with the database and all uploaded files and removes copies older than 14 days. Schedule it daily. **A backup on the same machine is lost with the machine,** so copy it elsewhere every day; the files hold personal data, so protect that place too. On Linux servers, `spatie/laravel-backup` is a good choice when copies should go straight to cloud storage with a warning by mail.
 
-To restore: `php artisan down`, unzip, `mysql my_system < database.sql`, put `uploads/` back into `storage/app/private/`, check the system, `php artisan up`. Practise this once on another machine before you need it.
+To restore: `php artisan down`, unzip, `mysql my_system < database.sql`, put `uploads/private/` and `uploads/public/` back into `storage/app/`, check the system, `php artisan up`. Practise this once on another machine before you need it.
 
 ## After going live
 

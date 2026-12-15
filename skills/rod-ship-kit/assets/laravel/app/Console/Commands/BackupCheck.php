@@ -50,11 +50,9 @@ class BackupCheck extends Command
             fclose($sql);
 
             $after = $this->fingerprints($target, 'restored');
-            $uploads = storage_path('app/private');
-            foreach (File::isDirectory($uploads) ? File::allFiles($uploads) : [] as $file) {
-                $before["file {$file->getRelativePathname()}"] = md5_file($file->getPathname());
-                $copy = "$folder/uploads/{$file->getRelativePathname()}";
-                $after["file {$file->getRelativePathname()}"] = File::exists($copy) ? md5_file($copy) : 'missing';
+            foreach (BackupRun::files() as $name => $path) {
+                $before[$name] = md5_file($path);
+                $after[$name] = File::exists("$folder/$name") ? md5_file("$folder/$name") : 'missing';
             }
         } finally {
             File::deleteDirectory($folder);
