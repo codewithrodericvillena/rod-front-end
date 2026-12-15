@@ -1,0 +1,5 @@
+# Refuse everything unless the web server points at public/. Under XAMPP's htdocs that
+# keeps .env and the source code unreadable. A server that reads this file from above
+# public/ (alwaysdata does) still serves the app.
+# Run the app on your own computer with "php artisan serve".
+Require expr "%{DOCUMENT_ROOT} =~ m#/public/?$#"

@@ -1,0 +1,12 @@
+{
+  "name": "rod-ship-kit",
+  "owner": { "name": "Roderic Villena", "url": "https://github.com/codewithrodericvillena" },
+  "description": "The Rod Ship Kit for Claude Code.",
+  "plugins": [
+    {
+      "name": "rod-ship-kit",
+      "source": "./",
+      "description": "A team of seven roles that builds Laravel web systems in a loop until a real quality gate passes."
+    }
+  ]
+}

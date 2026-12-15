@@ -1,0 +1,18 @@
+{
+  "name": "rod-ship-kit",
+  "version": "1.0.0",
+  "description": "A team of seven roles that plans, builds, tests and documents Laravel web systems in a loop until a real quality gate passes. Includes the rod-front-end design skill.",
+  "author": { "name": "Roderic Villena", "url": "https://github.com/codewithrodericvillena" },
+  "homepage": "https://github.com/codewithrodericvillena/rod-ship-kit",
+  "repository": "https://github.com/codewithrodericvillena/rod-ship-kit",
+  "license": "MIT",
+  "keywords": ["laravel", "blade", "bootstrap", "agents", "admin-panel", "testing", "design"],
+  "agents": [
+    "./skills/rod-ship-kit/agents/analyst.md",
+    "./skills/rod-ship-kit/agents/architect.md",
+    "./skills/rod-ship-kit/agents/designer.md",
+    "./skills/rod-ship-kit/agents/developer.md",
+    "./skills/rod-ship-kit/agents/tester.md",
+    "./skills/rod-ship-kit/agents/writer.md"
+  ]
+}

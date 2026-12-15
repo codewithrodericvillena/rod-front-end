@@ -1,0 +1,893 @@
+// Admin panel look for <x-rod.admin.*>. Loaded after rod.scss and uses its color and font.
+// Flat and calm: surfaces and thin lines instead of shadows, color only for actions and states.
+:root {
+  --rod-canvas: #f5f7f8;
+  --rod-surface: #fff;
+  --rod-line: #dce3e7;
+  --rod-side-width: 16.5rem;
+  --rod-row: .8125rem; // row padding: 52px rows
+  --rod-active: color-mix(in srgb, var(--rod-base) 12%, var(--rod-surface));
+  --rod-success: #17633a;
+  --rod-success-bg: #e3f4ea;
+  --rod-warning: #744700;
+  --rod-warning-bg: #fdf1d8;
+  --rod-danger: #a12a1e;
+  --rod-danger-bg: #fbe6e3;
+  --rod-info: #1d5e8a;
+  --rod-info-bg: #e2f0f9;
+  --rod-neutral: #465666;
+  --rod-neutral-bg: #e9edf0;
+}
+
+// Dark is its own design: higher surfaces are lighter, colors are softer, lines stay visible.
+[data-bs-theme="dark"] {
+  --rod-canvas: #151d25;
+  --rod-surface: #1e2832;
+  --rod-line: #34424f;
+  --rod-active: color-mix(in srgb, var(--rod-base) 30%, var(--rod-surface));
+  --rod-success: #7fd6a3;
+  --rod-success-bg: #17392a;
+  --rod-warning: #f3c969;
+  --rod-warning-bg: #40320f;
+  --rod-danger: #f7aaa2;
+  --rod-danger-bg: #47211d;
+  --rod-info: #93ccf0;
+  --rod-info-bg: #173247;
+  --rod-neutral: #bcc8d3;
+  --rod-neutral-bg: #2d3b49;
+  --bs-body-bg: var(--rod-surface);
+  --bs-body-bg-rgb: 30, 40, 50;
+  --bs-tertiary-bg: var(--rod-canvas);
+  --bs-border-color: var(--rod-line);
+  --bs-body-color: #e3e9ee;
+  --bs-body-color-rgb: 227, 233, 238;
+  --bs-emphasis-color: #fff;
+}
+
+[data-bs-theme="dark"] .rod-admin .btn-outline-primary {
+  --bs-btn-color: var(--rod-strong);
+  --bs-btn-border-color: var(--rod-strong);
+}
+
+[data-bs-theme="dark"] .rod-admin .btn-outline-secondary {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-border-color: var(--bs-secondary-color);
+}
+
+[data-rod-density="compact"] {
+  --rod-row: .5rem; // 44px rows
+}
+
+[hidden] {
+  display: none !important; // Bootstrap's d-flex would show them
+}
+
+.min-w-0 {
+  min-width: 0;
+}
+
+.rod-admin {
+  background: var(--rod-canvas);
+  font-size: 1rem;
+}
+
+// ---- Shell ----
+.rod-side {
+  --bs-offcanvas-width: min(var(--rod-side-width), 86vw);
+  --bs-offcanvas-bg: var(--rod-surface);
+  display: flex;
+  flex-direction: column;
+  background: var(--rod-surface);
+}
+
+.rod-side-head,
+.rod-top {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 4rem;
+  padding-inline: 1rem;
+}
+
+.rod-brand {
+  flex: 1;
+  overflow: hidden;
+  padding-inline: .5rem;
+  color: var(--bs-emphasis-color);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rod-side-nav {
+  flex: 1;
+  padding: .5rem .75rem 1.5rem;
+  overflow-y: auto;
+}
+
+.rod-side-group {
+  margin: 1.25rem .75rem .25rem;
+  color: var(--bs-secondary-color);
+  font-size: .9375rem;
+}
+
+.rod-side-nav > .rod-side-group:first-child {
+  margin-top: .25rem;
+}
+
+.rod-side-nav > ul {
+  margin-bottom: 0;
+}
+
+.rod-side-link {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 2.75rem;
+  padding: .375rem .75rem;
+  border-radius: .5rem;
+  color: var(--bs-body-color);
+  text-decoration: none;
+
+  > i {
+    color: var(--bs-secondary-color);
+    font-size: 1.125rem;
+  }
+
+  > span:first-of-type {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &:hover {
+    background: var(--rod-canvas);
+  }
+
+  &.active {
+    background: var(--rod-active);
+    color: var(--bs-emphasis-color);
+    font-weight: 700;
+
+    > i {
+      color: var(--rod-strong);
+    }
+  }
+}
+
+.rod-side-badge {
+  min-width: 1.625rem;
+  padding: 0 .4375rem;
+  border-radius: 1rem;
+  background: var(--rod-warning-bg);
+  color: var(--rod-warning);
+  font-size: .9375rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.rod-top {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  border-bottom: 1px solid var(--rod-line);
+  background: var(--rod-surface);
+}
+
+.rod-page {
+  max-width: 92rem;
+  padding: 1.25rem 1rem 4rem;
+
+  :is(p, li, dd) {
+    max-width: none; // lists here are data, not prose
+  }
+}
+
+@media (min-width: 768px) {
+  .rod-top {
+    padding-inline: 2rem;
+  }
+
+  .rod-page {
+    padding: 2rem 2rem 5rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .rod-side {
+    position: fixed;
+    inset-block: 0;
+    left: 0;
+    width: var(--rod-side-width);
+    border-right: 1px solid var(--rod-line);
+  }
+
+  .rod-main {
+    margin-left: var(--rod-side-width);
+  }
+}
+
+.rod-icon-btn {
+  --bs-btn-padding-x: 0;
+  --bs-btn-color: var(--bs-body-color);
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  font-size: 1.25rem;
+}
+
+:is(.rod-icon-btn, .rod-account, .rod-link-btn):hover {
+  background: var(--rod-canvas);
+  color: var(--bs-emphasis-color);
+}
+
+.rod-search-btn {
+  --bs-btn-color: var(--bs-secondary-color);
+  --bs-btn-border-color: var(--rod-line);
+  --bs-btn-hover-color: var(--bs-body-color);
+  --bs-btn-hover-border-color: #7f8c8d;
+  --bs-btn-padding-x: .875rem;
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  min-height: 2.75rem;
+  font-weight: 400;
+
+  kbd {
+    margin-left: 3rem;
+    padding: .0625rem .375rem;
+    border: 1px solid var(--rod-line);
+    background: var(--rod-canvas);
+    color: var(--bs-secondary-color);
+    font-size: .9375rem;
+  }
+}
+
+.rod-account {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-padding-x: .5rem;
+  --bs-btn-padding-y: .25rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  max-width: 14rem;
+  min-height: 2.75rem;
+  border: 0;
+  font-weight: 400;
+
+  .bi-chevron-down {
+    font-size: .75rem;
+  }
+}
+
+.rod-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--rod-active);
+  color: var(--bs-emphasis-color);
+  font-weight: 700;
+}
+
+.dropdown-item {
+  min-height: 2.75rem;
+  padding-block: .5rem;
+}
+
+.rod-link-btn {
+  --bs-btn-padding-x: .75rem;
+  --bs-btn-color: var(--bs-body-color);
+  align-items: center;
+  gap: .5rem;
+  border: 0;
+  font-weight: 400;
+}
+
+// ---- Page head and blocks ----
+.rod-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.rod-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+}
+
+.rod-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.rod-card {
+  padding: 1.25rem;
+  border: 1px solid var(--rod-line);
+  border-radius: .625rem;
+  background: var(--rod-surface);
+}
+
+.rod-card-flush {
+  padding: 0;
+}
+
+.rod-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin-bottom: 1rem;
+
+  .rod-card-flush > & {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--rod-line);
+  }
+}
+
+.rod-card-title {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.rod-admin .btn:not(.rod-icon-btn, .rod-search-btn, .rod-link-btn) > .bi:first-child {
+  margin-right: .25rem;
+}
+
+// Even spacing between the blocks of a page, and between numbers.
+.rod-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.rod-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  gap: 1rem;
+
+  @media (max-width: 575.98px) { // two in a row, the most important one alone on top
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: .75rem;
+
+    .rod-stat {
+      padding: .875rem;
+    }
+
+    .rod-stat:not(.rod-stat-main) .rod-stat-value {
+      font-size: 1.625rem;
+    }
+
+    .rod-stat-main,
+    .rod-stat-main ~ .rod-stat:nth-child(even):last-child {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.rod-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+
+  @media (min-width: 1200px) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+// ---- Numbers ----
+.rod-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  p {
+    margin: 0;
+  }
+}
+
+.rod-stat-label {
+  color: var(--bs-secondary-color);
+}
+
+.rod-stat-value {
+  color: var(--bs-emphasis-color);
+  font-size: 2.125rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.rod-stat-main {
+  border-color: var(--rod-strong);
+
+  .rod-stat-value {
+    font-size: 2.75rem;
+  }
+}
+
+.rod-stat-note {
+  color: var(--bs-secondary-color);
+  font-size: .9375rem;
+}
+
+.rod-stat-link {
+  margin-top: auto;
+  padding-top: .75rem;
+
+  &::after { // the whole card is the link
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+}
+
+.rod-text-success {
+  color: var(--rod-success);
+}
+
+.rod-text-danger {
+  color: var(--rod-danger);
+}
+
+// ---- Table ----
+.rod-table {
+  --bs-table-bg: transparent;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+
+  > :not(caption) > * > * {
+    padding: var(--rod-row) .75rem;
+    border-color: var(--rod-line);
+    vertical-align: middle;
+  }
+
+  > :not(caption) > * > :first-child {
+    padding-left: 1.25rem;
+  }
+
+  > :not(caption) > * > :last-child {
+    padding-right: 1.25rem;
+  }
+
+  > thead > tr > th {
+    padding-block: .625rem;
+    background: var(--rod-canvas);
+    color: var(--bs-secondary-color);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+
+  > tbody > tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  > tbody > tr:hover > * {
+    background: var(--rod-canvas);
+  }
+
+  > tbody > tr:has(.rod-tick :checked) > * {
+    background: var(--rod-active);
+  }
+
+  // Buttons keep their 44px size without making the row taller.
+  td .btn {
+    margin-block: -.8125rem;
+    padding-inline: .75rem;
+  }
+}
+
+.rod-sort {
+  color: inherit;
+  text-decoration: none;
+
+  i {
+    margin-left: .375rem;
+    font-size: .8125rem;
+    opacity: 0;
+  }
+
+  &:hover {
+    color: var(--bs-emphasis-color);
+  }
+
+  :is(&:hover, &:focus-visible, [aria-sort="ascending"] &, [aria-sort="descending"] &) i {
+    opacity: 1;
+  }
+}
+
+.rod-tick {
+  width: 2.75rem;
+
+  label {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: -.75rem;
+  }
+
+  .form-check-input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    border-color: #7f8c8d;
+  }
+}
+
+.rod-table-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+  padding: .75rem 1.25rem;
+  border-top: 1px solid var(--rod-line);
+
+  .page-link {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+  }
+}
+
+// On phones a row becomes a block with the column name next to each value (names are added by rod-admin.js).
+@media (max-width: 767.98px) {
+  .rod-table-stack {
+    &,
+    > tbody,
+    > tbody > tr,
+    > tbody > tr > td,
+    > tbody > tr > th {
+      display: block;
+    }
+
+    > thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    > tbody > tr {
+      position: relative;
+      padding: .875rem 1.25rem;
+      border-bottom: 1px solid var(--rod-line);
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    > tbody > tr > * {
+      width: auto;
+      padding: .125rem 0 !important;
+      border: 0;
+      background: none !important;
+      text-align: left !important;
+    }
+
+    > tbody > tr > th {
+      margin-bottom: .25rem;
+      padding-right: 3rem !important;
+      font-size: 1.0625rem;
+    }
+
+    > tbody > tr > td[data-label]:not(:empty) {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      text-align: right !important;
+
+      &::before {
+        color: var(--bs-secondary-color);
+        content: attr(data-label);
+        text-align: left;
+      }
+    }
+
+    > tbody > tr > .rod-tick {
+      position: absolute;
+      top: 1rem;
+      right: 1.25rem;
+    }
+
+    > tbody > tr > td:has(> .btn, > form > .btn) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: .25rem;
+    }
+
+    td .btn {
+      margin-block: 0;
+    }
+
+    td .btn-link {
+      min-width: 2.75rem;
+      padding-inline: 0;
+      text-align: left;
+    }
+  }
+}
+
+// ---- Filters, labels, bulk actions ----
+.rod-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .625rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--rod-line);
+}
+
+.rod-filter-search {
+  position: relative;
+  flex: 1 1 16rem;
+
+  i {
+    position: absolute;
+    top: 50%;
+    left: .875rem;
+    color: var(--bs-secondary-color);
+    transform: translateY(-50%);
+  }
+
+  .form-control {
+    padding-left: 2.5rem;
+  }
+}
+
+.rod-filter {
+  flex: 1 1 9rem;
+  max-width: 14rem;
+
+  .form-select {
+    padding-inline: .75rem 2rem;
+    background-position: right .625rem center;
+  }
+
+  @media (max-width: 575.98px) {
+    max-width: none;
+  }
+}
+
+.rod-filter-active {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+
+.rod-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  min-height: 2rem;
+  padding: 0 .5rem 0 .75rem;
+  border-radius: 1rem;
+  background: var(--rod-active);
+  color: var(--bs-emphasis-color);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: line-through;
+  }
+}
+
+.rod-chip-clear {
+  padding: .25rem .5rem;
+}
+
+.rod-bulk {
+  position: sticky;
+  bottom: .75rem;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+  margin: .75rem;
+  padding: .625rem 1rem;
+  border: 1px solid var(--rod-strong);
+  border-radius: .625rem;
+  background: var(--rod-surface);
+}
+
+// ---- States ----
+.rod-status {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  padding: .0625rem .625rem;
+  border-radius: 1rem;
+  font-size: .9375rem;
+  white-space: nowrap;
+
+  i {
+    font-size: .8125rem;
+  }
+}
+
+@each $tone in success, warning, danger, info, neutral {
+  .rod-status-#{$tone} {
+    background: var(--rod-#{$tone}-bg);
+    color: var(--rod-#{$tone});
+  }
+}
+
+.rod-empty {
+  padding: 3rem 1.25rem;
+  text-align: center;
+
+  > i {
+    display: block;
+    margin-bottom: .75rem;
+    color: var(--rod-strong);
+    font-size: 2rem;
+  }
+
+  p {
+    margin-inline: auto;
+  }
+}
+
+.rod-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 1.25rem;
+  margin: 0;
+
+  dt {
+    color: var(--bs-secondary-color);
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+// ---- Simple charts ----
+.rod-bars {
+  display: grid;
+  gap: .875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .125rem 1rem;
+  }
+}
+
+.rod-bars-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.rod-bars-track {
+  grid-column: 1 / -1;
+  height: .5rem;
+  border-radius: .25rem;
+  background: var(--rod-canvas);
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--rod-strong);
+  }
+}
+
+.rod-columns {
+  margin: 0;
+
+  .rod-columns-max {
+    margin: 0;
+    color: var(--bs-secondary-color);
+    font-size: .9375rem;
+  }
+}
+
+.rod-columns-plot,
+.rod-columns-names {
+  display: flex;
+  gap: clamp(1px, .5vw, .5rem);
+}
+
+.rod-columns-plot {
+  height: 12rem;
+  border-block: 1px solid var(--rod-line);
+
+  div {
+    display: flex;
+    flex: 1;
+    align-items: end;
+  }
+
+  span {
+    flex: 1;
+    min-height: 2px;
+    border-radius: .1875rem .1875rem 0 0;
+    background: var(--rod-strong);
+  }
+
+  div:hover span {
+    background: var(--bs-emphasis-color);
+  }
+}
+
+.rod-columns-names {
+  padding-top: .375rem;
+  color: var(--bs-secondary-color);
+  font-size: .9375rem;
+
+  span {
+    flex: 1;
+    width: 0;
+    text-align: center;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .rod-columns-names span:nth-child(even) {
+    visibility: hidden;
+  }
+}
+
+// ---- Quick search and confirmation ----
+.modal-content {
+  border-color: var(--rod-line);
+  background: var(--rod-surface);
+}
+
+.rod-search-list {
+  max-height: 60vh;
+  margin-top: .75rem;
+  overflow-y: auto;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: 2.75rem;
+    padding: .25rem .75rem;
+    border-radius: .5rem;
+    color: var(--bs-body-color);
+    text-decoration: none;
+
+    &:is(:hover, :focus-visible) {
+      background: var(--rod-active);
+    }
+  }
+}
+
+@media print {
+  .rod-main {
+    margin: 0;
+  }
+
+  .rod-admin {
+    background: none;
+  }
+
+  .rod-card {
+    padding: 0;
+    border: 0;
+  }
+}

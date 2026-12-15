@@ -1,0 +1,11 @@
+{
+  "login": { "path": "/login", "submit": "form button[type=\"submit\"]" },
+  "accounts": {
+    "admin": { "email": "admin@example.test", "password": "demo-password" }
+  },
+  "pages": [
+    { "path": "/" },
+    { "path": "/login" },
+    { "path": "/dashboard", "as": "admin" }
+  ]
+}

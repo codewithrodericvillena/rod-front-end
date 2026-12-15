@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/skills/rod-ship-kit/scripts/loop.mjs"], "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

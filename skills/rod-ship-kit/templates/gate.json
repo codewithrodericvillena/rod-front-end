@@ -1,0 +1,8 @@
+{
+  "publicRoutes": ["/", "login", "up"],
+  "notPages": ["up"],
+  "commands": {
+    "backup": "php artisan backup:check",
+    "speed": "php artisan speed:check"
+  }
+}
