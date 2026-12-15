@@ -66,6 +66,7 @@ Fortify does the work; the pages are yours.
 - Two-step login (`Features::twoFactorAuthentication`) is available to everyone and required for administrators. Test the whole path, including recovery codes.
 - Limit tries per account (Fortify) **and** per address (`throttle:20,1,login` on the login route).
 - The same message for a wrong name and a wrong password. Passwords: at least 12 characters, `Password::defaults()` with `uncompromised()` in production.
+- The User model has `protected $attributes = ['deactivated_at' => null, 'must_change_password' => false];`. Without it, accounts made by a factory fail in strict mode.
 - Turning an account off sets `deactivated_at`; `EnsureAccountIsUsable` ends the session on the next click. Resetting a password also deletes that person's rows in `sessions`.
 - The first administrator is created by a command, never by a web page or a fixed password.
 
@@ -130,7 +131,7 @@ Each requirement number appears in a comment next to its test (`// R07`); the ga
 - **Access:** fill `tests/Feature/AccessTest.php`. It fails when a new address has no rule.
 - **Other branch:** for every address with a record in it, and for every form field that names a record.
 - **Rules:** allowed and refused, with what is in the database afterwards.
-- **Same moment:** `RunsAtOnce` starts real processes for stock, numbers, balances and approvals.
+- **Same moment:** `RunsAtOnce` sends a real request from several processes together (`$this->atOnce(6, $user, "POST /items/5/issue", [...])`). Use it for stock, numbers, balances and approvals.
 - Use the real database, not SQLite: locks, keys and text comparison behave differently.
 
 ## Public pages

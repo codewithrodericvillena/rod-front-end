@@ -10,7 +10,7 @@ export function reasonToContinue(board, input = {}) {
     if (/^[\w-]{8,}$/.test(board.session) && input.session_id && board.session !== input.session_id) return null;
     if ((input.background_tasks ?? []).some((task) => task.type === 'subagent')) return null;
 
-    const pause = 'To stop for the user, set "Status: waiting" in docs/ship/BOARD.md and say what you need.';
+    const pause = 'If the user asked you to stop, or only they can help: set "Status: waiting" in docs/ship/BOARD.md (always allowed) and say what is needed to go on.';
     if (board.next) return `Rod Ship Kit: ${board.open.length} open task(s). Next is ${board.next.id} ${board.next.title}. Continue the loop in the rod-ship-kit skill. ${pause}`;
     if (board.open.length || board.blocked.length) {
         const left = [...board.blocked, ...board.open].map((t) => t.id).join(', ');

@@ -85,5 +85,5 @@ console.log(`\nDone. Next:
   1. Create two empty databases: ${values.db} and ${values.db}_testing
   2. composer require laravel/fortify spatie/laravel-permission spatie/laravel-activitylog
   3. composer require --dev larastan/larastan
-  4. Add deactivated_at and must_change_password to the users table`);
+  4. Add deactivated_at and must_change_password to the users table, and to $attributes in the User model (see EnsureAccountIsUsable)`);
 if (byHand.length) console.log(`\nDo by hand, these files were already changed:\n  - ${byHand.join('\n  - ')}`);

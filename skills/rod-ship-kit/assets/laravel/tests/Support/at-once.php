@@ -1,7 +1,9 @@
 <?php
 
 use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Contracts\Http\Kernel as HttpKernel;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -18,7 +20,7 @@ if (! str_ends_with(DB::connection()->getDatabaseName(), '_testing')) {
 }
 
 if ($job['user'] !== null) {
-    Auth::loginUsingId($job['user']);
+    Auth::onceUsingId($job['user']);
 }
 
 // Everyone starts at the same moment.
@@ -27,7 +29,12 @@ while (microtime(true) < $job['at']) {
 }
 
 try {
-    $result = ($job['action'])(...$job['arguments']);
+    if (is_string($job['action'])) {
+        [$method, $address] = explode(' ', $job['action'], 2);
+        $result = $app->make(HttpKernel::class)->handle(Request::create($address, $method, $job['arguments']))->getStatusCode();
+    } else {
+        $result = ($job['action'])(...$job['arguments']);
+    }
     echo json_encode($result instanceof Model ? $result->getKey() : $result);
 } catch (Throwable $error) {
     echo json_encode('error: '.$error::class);

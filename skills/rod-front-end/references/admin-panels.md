@@ -51,11 +51,14 @@ Write the menu once, in a small component of the project. Every page then starts
     ];
 @endphp
 <x-rod.admin.layout :$title :$menu :$crumbs :$lead :search-url="route('search')">
-    @isset($actions)<x-slot:actions>{{ $actions }}</x-slot:actions>@endisset
+    @isset($actions)
+        <x-slot:actions>{{ $actions }}</x-slot:actions>
+    @endisset
     {{ $slot }}
 </x-rod.admin.layout>
 ```
 
+- Keep `@isset` and `@endisset` on their own lines. Blade misses a directive glued to `</x-slot>` and the page ends in a parse error.
 - `can` hides what a person may not open. Hiding is for comfort: the route must refuse them too.
 - Group by the work people do, not by database table. The most used entries come first. Past about 12 entries, use groups.
 - A badge means something waits for this person. No badges for decoration.

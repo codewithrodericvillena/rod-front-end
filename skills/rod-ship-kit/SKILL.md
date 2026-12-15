@@ -79,7 +79,7 @@ When no open task is left:
 
 While the board says `running`, a hook sends you back to work whenever you stop, so finish your turn only when you are done or waiting for an agent.
 
-Set `Status: waiting` and ask, with a recommendation, when only blocked tasks are left, or when a step needs the user: going live, pushing code, spending money, sending messages, deleting data, or using an account of theirs.
+When the user says stop or pause, set `Status: waiting` at once and stop. Also set `Status: waiting` and ask, with a recommendation, when only blocked tasks are left, or when a step needs the user: going live, pushing code, spending money, sending messages, deleting data, or using an account of theirs.
 
 ## Rules for everyone
 
