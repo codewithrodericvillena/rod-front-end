@@ -1,6 +1,5 @@
 {
   "name": "rod-ship-kit",
-  "version": "1.0.0",
   "description": "A team of seven roles that plans, builds, tests and documents Laravel web systems in a loop until a real quality gate passes. Includes the rod-front-end design skill.",
   "author": { "name": "Roderic Villena", "url": "https://github.com/codewithrodericvillena" },
   "homepage": "https://github.com/codewithrodericvillena/rod-ship-kit",

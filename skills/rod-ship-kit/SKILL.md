@@ -34,7 +34,7 @@ Then check what the computer has: PHP 8.4+, Composer, Node, Git, Chrome or Edge,
 1. Create `docs/ship/` from [templates](templates/): `BOARD.md` (status `planning`), `gate.json`, `screens.json`. Create the project's `CLAUDE.md` from [project-CLAUDE.md](templates/project-CLAUDE.md), or add to the existing one.
 2. Send the **analyst** the user's own words, unshortened. Then the **architect**. Then the **designer**. One after another, because each builds on the file before it.
 3. Read the three files. Resolve contradictions yourself where the answer is clear. Send a file back when a requirement cannot be tested.
-4. Write the tasks on the board. One task is one thing a person could see or check: "Receive stock", not "create migrations". Usually 10 to 30. A dependable order: project setup; login, roles and access; page shell; then each module with the riskiest first; reports; demo data; backup and speed. Give every requirement number to at least one task.
+4. Write the tasks on the board. One task is one thing a person could see or check: "Receive stock", not "create migrations". Usually 10 to 30. Keep a task to about half an hour of building, and do not cut it smaller than one useful thing: every task costs a developer and a tester who both have to read in first. A dependable order: project setup; login, roles and access; page shell; then each module with the riskiest first; reports; demo data; backup and speed. Give every requirement number to at least one task.
 
 ## 3. One approval
 
@@ -48,9 +48,9 @@ Repeat for the first open task whose needs are done:
 
 1. **Developer.** Send the task. On success it reports the files changed and the tests run.
 2. **Tester.** Send the task, its requirement numbers and the list of changed files, without the developer's opinion of their own work.
-3. **Failed:** send the tester's findings to a developer, raise `tries`, test again. On the third try pass `model: opus` and include what was already tried, because repeating the same attempt gives the same result.
+3. **Failed** (an open critical, high or medium bug): send the tester's findings to a developer, raise `tries`, test again. On the third try pass `model: opus` and include what was already tried, because repeating the same attempt gives the same result.
 4. **Still failing after three tries:** mark the task `[!]` with the reason in one line. Continue with tasks that do not need it.
-5. **Passed:** check with `git diff --stat` that the tester changed only `tests/` and `docs/ship/`. Mark the task `[x]`, commit with a message that says what users can do now, take the next task.
+5. **Passed:** check with `git diff --stat` that the tester changed only `tests/` and `docs/ship/`. Collect low findings in one task "Small fixes" at the end of the board. Mark the task `[x]`, commit with a message that says what users can do now, take the next task.
 
 After the page shell and after the first full module, send the **designer** to look at the real pages. Fixing a pattern once is cheaper than fixing it on twenty screens.
 

@@ -89,6 +89,7 @@ DB::transaction(function () use ($itemId, $quantity) {
 - **Pressing Save twice:** put `Str::uuid()` in a hidden field, store it in a `unique` column, and return the first record when it comes again.
 - **Running numbers** (`REQ-0001`): lock the counter row of that branch and year, plus a unique key.
 - **Changed by someone else meanwhile:** send `updated_at` with the edit form and refuse to overwrite a newer version.
+- **Same new code or name at the same moment:** the `unique` rule lets both through and the database stops the second one. Catch `UniqueConstraintViolationException` and answer "already taken" instead of a server error.
 - Keep history in a table that only grows (stock movements, payments). A mistake is corrected with an opposite entry and a reason, not by editing. Test that the sum of the movements equals the number shown.
 
 ## Money and quantities
@@ -110,7 +111,7 @@ Also log logins, failed logins, approvals, exports and permission changes. Leave
 
 ## Files
 
-Validate with `File::types([...])->max('10mb')`, keep them on the private disk with a generated name, and store the original name in a column. Send them through a controller that checks access, as a download unless the type is known to be safe to show. Never put uploads in `public/`.
+Validate with `File::types([...])->max('10mb')`, keep them on the private disk with a generated name, and store the original name in a column. Send them through a controller that checks access, as a download unless the type is known to be safe to show. Never put uploads in `public/`. Save the file first and stop when `store()` returns `false`, then write the record in a transaction: a full disk must not leave a record without its file.
 
 ## Lists, search and reports
 

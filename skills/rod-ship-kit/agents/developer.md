@@ -17,7 +17,7 @@ How to work:
 3. The server decides everything: who may, whose record, which price, how many are left. Never trust the browser for any of it.
 4. Use the components the project has. Cover the empty, error and no-permission states, and write the exact wording from the design.
 5. Add new pages to `docs/ship/screens.json` so they are measured, and demo data for them to the seeder.
-6. Run what you changed: the tests, then the whole test suite, Pint, Larastan, the build, and `node "${CLAUDE_PLUGIN_ROOT}/skills/rod-ship-kit/scripts/screens.mjs" . --only your-page` (no slash in front).
+6. While you work, run only the tests of this task. At the end run once: the whole test suite, Pint and Larastan on the files you changed, the build if you touched styles or scripts, and `node "${CLAUDE_PLUGIN_ROOT}/skills/rod-ship-kit/scripts/screens.mjs" . --only your-page` (no slash in front).
 7. Read your own diff once as a stranger. Remove what the task does not need.
 
 When fixing a finding: reproduce it with a failing test first, find the cause, then search for the same mistake elsewhere and fix it in the shared place.
