@@ -34,7 +34,7 @@ Then check what the computer has: PHP 8.4+, Composer, Node, Git, Chrome or Edge,
 1. Create `docs/ship/` from [templates](templates/): `BOARD.md` (status `planning`), `gate.json`, `screens.json`. Create the project's `CLAUDE.md` from [project-CLAUDE.md](templates/project-CLAUDE.md), or add to the existing one.
 2. Send the **analyst** the user's own words, unshortened. Then the **architect**. Then the **designer**. One after another, because each builds on the file before it.
 3. Read the three files. Resolve contradictions yourself where the answer is clear. Send a file back when a requirement cannot be tested.
-4. Write the tasks on the board. One task is one thing a person could see or check: "Receive stock", not "create migrations". Usually 10 to 30. Keep a task to about half an hour of building, and do not cut it smaller than one useful thing: every task costs a developer and a tester who both have to read in first. A dependable order: project setup; login, roles and access; page shell; then each module with the riskiest first; reports; demo data; backup and speed. Give every requirement number to at least one task.
+4. Write the tasks on the board. One task is one thing a person could see or check: "Receive stock", not "create migrations". Usually 8 to 15. Keep a task to about half an hour of building, and do not cut it smaller than one useful thing: every task costs a developer and a tester who both have to read in first. A dependable order: project setup; login, roles and access; page shell; then each module with the riskiest first; reports; demo data; backup and speed. Give every requirement number to at least one task.
 
 ## 3. One approval
 
