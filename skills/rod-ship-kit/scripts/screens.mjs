@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Opens every page in docs/ship/screens.json as the right person, on five screen sizes, light and dark,
 // and measures it with the rod-front-end audit. Starts its own local server on the project's own database.
+// An account with two-step login also has its demo "secret". An address that only forwards to another page belongs in
+// "notPages" of gate.json, not here: every page must open at its own address.
 //   node screens.mjs [project] [--shots folder] [--only stock]      without the first slash: Git Bash rewrites it
 import { spawn } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
@@ -8,7 +10,7 @@ import { createServer } from 'node:net';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
-import { openBrowser } from './chrome.mjs';
+import { openBrowser, totp } from './chrome.mjs';
 
 const WIDTHS = [320, 375, 768, 1024, 1440];
 
@@ -34,6 +36,29 @@ async function startServer(project) {
     throw new Error('The site did not answer on /up. Check that the database is running and storage/logs.');
 }
 
+async function logIn(browser, base, { path = '/login', submit = 'form button[type="submit"]' } = {}, who, account) {
+    if (!account) throw new Error(`screens.json has no account called "${who}"`);
+    const { secret, ...fields } = account;
+    await browser.goto(base + path);
+    for (const [name, value] of Object.entries(fields)) await browser.fill(`[name="${name}"]`, value);
+    await browser.submit(submit);
+    if ((await browser.path()) === path) throw new Error(`Could not log in as "${who}". Is the demo data seeded?`);
+
+    const asksForCode = () => browser.run('!!document.querySelector(\'[name="code"]\') && location.pathname.includes("challenge")');
+    if (!(await asksForCode())) return;
+    if (!secret) throw new Error(`"${who}" has two-step login. Add its demo "secret" to the account in screens.json.`);
+    for (let attempt = 0; attempt < 2; attempt++) {
+        // A code works only once. After a run just before this one, wait for the next code.
+        if (attempt) await new Promise((done) => setTimeout(done, 30500 - (Date.now() % 30000)));
+        await browser.fill('[name="code"]', totp(secret));
+        await browser.navigate(() => browser.run('document.querySelector(\'[name="code"]\').form.requestSubmit()'));
+        if (!(await asksForCode())) return;
+    }
+    throw new Error(`The two-step code of "${who}" was refused. Is the "secret" in screens.json the one in the demo data?`);
+}
+
+const address = (path) => decodeURI(path.split(/[?#]/)[0]).replace(/(.)\/$/, '$1');
+
 export async function checkScreens(project, { shots, only } = {}) {
     const config = JSON.parse(readFileSync(join(project, 'docs/ship/screens.json'), 'utf8'));
     const wanted = only?.replace(/^[A-Z]:\/.*?\/Git(?=\/)/i, '').replace(/^\/*/, '/');
@@ -49,14 +74,7 @@ export async function checkScreens(project, { shots, only } = {}) {
         // Grouped by person, so everyone logs in once.
         for (const who of new Set(pages.map((page) => page.as ?? null))) {
             await browser.send('Network.clearBrowserCookies');
-            if (who) {
-                const { path = '/login', submit = 'form button[type="submit"]' } = config.login ?? {};
-                await browser.goto(base + path);
-                if (!config.accounts?.[who]) throw new Error(`screens.json has no account called "${who}"`);
-                for (const [name, value] of Object.entries(config.accounts[who])) await browser.fill(`[name="${name}"]`, value);
-                await browser.submit(submit);
-                if ((await browser.path()) === path) throw new Error(`Could not log in as "${who}". Is the demo data seeded?`);
-            }
+            if (who) await logIn(browser, base, config.login, who, config.accounts?.[who]);
             for (const page of pages.filter((p) => (p.as ?? null) === who)) {
                 const label = `${page.path}${page.click ? ` (${page.click})` : ''} as ${who ?? 'visitor'}`;
                 const add = (where, rule, found = '', element = '') => problems.push({ page: label, where, rule, found, element });
@@ -65,6 +83,11 @@ export async function checkScreens(project, { shots, only } = {}) {
                 await browser.goto(base + page.path);
                 if (browser.log.status !== (page.status ?? 200)) {
                     add('any', `Answers ${page.status ?? 200}`, browser.log.status);
+                    continue;
+                }
+                const landed = address(await browser.path());
+                if (landed !== address(page.path)) {
+                    add('any', 'Opens at its own address, not another page', landed);
                     continue;
                 }
                 for (const width of WIDTHS) {

@@ -11,16 +11,15 @@ Browser → `public/index.php` → middleware (login, access, limits) → route 
 ## New project
 
 ```
-composer create-project laravel/laravel my-system
-node "KIT/scripts/starter.mjs" my-system --db my_system
-cd my-system
+composer create-project laravel/laravel laravel-new
+node "KIT/scripts/starter.mjs" . --db my_system
 composer require laravel/fortify spatie/laravel-permission spatie/laravel-activitylog
 composer require --dev larastan/larastan
 node "KIT/../rod-front-end/scripts/setup.mjs" . --color "belize hole" --font lato --admin
 git init
 ```
 
-`KIT` is the folder of the rod-ship-kit skill. The starter adds and connects: security headers, the account check, the branch trait, backup and speed commands, the access test, a test database guard, Larastan settings and GitHub checks. Read what it prints at the end.
+Run this in the project folder. `KIT` is the folder of the rod-ship-kit skill. Composer only installs into an empty folder and the plan is already in this one, so the starter moves Laravel up from `laravel-new` and keeps every file you already have. The starter also adds and connects: security headers, the account check, the branch trait, backup and speed commands, the access test, a test database guard, Larastan settings and GitHub checks. Read what it prints at the end.
 
 - Remove the default SQLite file, the welcome page and Tailwind (`@tailwindcss/vite`, `resources/css/app.css`) from a new project. The pages use Bootstrap.
 - Create the two databases yourself, for example `mysql -u root -e "create database my_system; create database my_system_testing"`. Ask first if a database with that name exists.
@@ -65,6 +64,7 @@ Fortify does the work; the pages are yours.
 - Laravel itself opens `/storage/{path}` for signed links to the private disk. Set `'serve' => false` for the `local` disk in `config/filesystems.php` unless you use `temporaryUrl()`.
 - Registration is off unless the requirements say people may sign up. Administrators create accounts with a temporary password and `must_change_password`.
 - Two-step login (`Features::twoFactorAuthentication`) is available to everyone and required for administrators. Test the whole path, including recovery codes.
+- Never switch two-step login off so that the page check can get in. Give the demo administrator a secret in the demo seeder (`'two_factor_secret' => encrypt('JBSWY3DPEHPK3PXP')`, `'two_factor_confirmed_at' => now()`, which are not fillable, so use `forceFill`) and put the same text as `"secret"` next to the password in `docs/ship/screens.json`. The check then types a real code.
 - Limit tries per account (Fortify) **and** per address (`throttle:20,1,login` on the login route).
 - The same message for a wrong name and a wrong password. Passwords: at least 12 characters, `Password::defaults()` with `uncompromised()` in production.
 - The User model has `protected $attributes = ['deactivated_at' => null, 'must_change_password' => false];`. Without it, accounts made by a factory fail in strict mode.
@@ -128,7 +128,7 @@ Mail, big exports and reports run in a queue: `ShouldQueue`, `tries`, `backoff`,
 
 ## Tests
 
-Each requirement number appears in a comment next to its test (`// R07`); the gate checks this.
+Each requirement number appears in a comment next to its test (`// R07`); the gate checks this. A requirement that a gate command proves says so in its heading, for example `### R34 Daily backup (by check: backup)`; the name must be one of the `commands` in `gate.json`.
 
 - Git does not keep empty folders. If you delete the example in `tests/Unit` and have no other unit test, take the `Unit` suite out of `phpunit.xml`, or `php artisan test` fails on every fresh copy.
 - **Access:** fill `tests/Feature/AccessTest.php`. It fails when a new address has no rule.

@@ -1,12 +1,13 @@
 // Run with: node --test
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { parseBoard } from './board.mjs';
+import { totp } from './chrome.mjs';
 import { openBugs, pagesNotChecked, routeProblems, untestedRequirements } from './gate.mjs';
 import { reasonToContinue } from './loop.mjs';
 
@@ -60,6 +61,36 @@ test('requirements without a test are found', () => {
     assert.deepEqual(untestedRequirements(requirements, '// R01\n// R10', ''), ['R02', 'R03']);
     assert.deepEqual(untestedRequirements(requirements, 'R01 R02 R10', 'R03 looked at by the designer'), []);
     assert.equal(untestedRequirements('nothing', '', '').length, 1);
+    const byCheck = '### R34 Daily backup (by check: backup)\n### R35 Fast lists (by check: sped)';
+    assert.deepEqual(untestedRequirements(byCheck, '', '', ['backup', 'speed']), ['R35']);
+});
+
+test('two-step codes follow the standard', () => {
+    // RFC 6238, appendix B, last six digits.
+    const secret = 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ';
+    assert.deepEqual([59, 1111111109, 20000000000].map((seconds) => totp(secret, seconds)), ['287082', '081804', '353130']);
+});
+
+test('the starter moves a fresh Laravel into the planned folder and keeps the plan', () => {
+    const project = mkdtempSync(join(tmpdir(), 'rod-kit-'));
+    const write = (file, text) => { mkdirSync(join(project, file, '..'), { recursive: true }); writeFileSync(join(project, file), text); };
+    write('docs/ship/BOARD.md', 'Status: running');
+    write('CLAUDE.md', 'the plan');
+    write('.claude/settings.local.json', '{}');
+    write('laravel-new/CLAUDE.md', 'from Laravel');
+    write('laravel-new/artisan', 'artisan');
+    write('laravel-new/composer.json', '{}');
+    write('laravel-new/.env', 'DB_CONNECTION=sqlite\n');
+    write('laravel-new/.claude/skills/x.md', 'x');
+    const script = fileURLToPath(new URL('./starter.mjs', import.meta.url));
+    const { status, stderr } = spawnSync(process.execPath, [script, project, '--db', 'my_system'], { encoding: 'utf8' });
+    assert.equal(status, 0, stderr);
+    const read = (file) => readFileSync(join(project, file), 'utf8');
+    assert.equal(read('CLAUDE.md'), 'the plan');
+    assert.equal(read('docs/ship/BOARD.md'), 'Status: running');
+    assert.equal(read('.claude/skills/x.md'), 'x');
+    assert.match(read('.env'), /DB_DATABASE=my_system\n/);
+    assert.ok(existsSync(join(project, 'artisan')) && !existsSync(join(project, 'laravel-new')));
 });
 
 test('only serious open bugs stop the gate', () => {

@@ -16,10 +16,14 @@ const DOCUMENTS = ['README.md', 'CHANGELOG.md', 'docs/INSTALL.md', 'docs/DEPLOY.
     ...['requirements', 'architecture', 'design', 'test-report', 'evaluation'].map((name) => `${SHIP}/${name}.md`)];
 
 // Each requirement heading (### R01 ...) needs its number in a test. "(by eye)" ones need it in the test report.
-export function untestedRequirements(requirements, tests, report) {
+// "(by check: backup)" ones are proven by that command in gate.json, which runs further down.
+export function untestedRequirements(requirements, tests, report, checks = []) {
     const found = [...requirements.matchAll(/^#+\s*(R\d+)\b(.*)$/gm)];
     if (!found.length) return ['no "### R01 ..." headings found in requirements.md'];
-    return found.filter(([, id, rest]) => !new RegExp(`\\b${id}\\b`).test(/\(by eye\)/i.test(rest) ? report : tests)).map(([, id]) => id);
+    return found.filter(([, id, rest]) => {
+        const check = rest.match(/\(by check:\s*([\w-]+)\s*\)/i)?.[1];
+        return check ? !checks.includes(check) : !new RegExp(`\\b${id}\\b`).test(/\(by eye\)/i.test(rest) ? report : tests);
+    }).map(([, id]) => id);
 }
 
 // - [ ] B01 | high | what is wrong
@@ -81,7 +85,7 @@ async function main(project) {
         if (text.trim().length < 200) return [`${file} is missing or nearly empty`];
         return /\b(FILL_IN|TODO|TBD)\b/.test(text) ? [`${file} still has FILL_IN, TODO or TBD`] : [];
     }));
-    await check('Every requirement has a test', () => untestedRequirements(read(`${SHIP}/requirements.md`), filesIn(join(project, 'tests')).filter((f) => /\.(php|m?js)$/.test(f)).map((f) => readFileSync(f, 'utf8')).join('\n'), report));
+    await check('Every requirement has a test', () => untestedRequirements(read(`${SHIP}/requirements.md`), filesIn(join(project, 'tests')).filter((f) => /\.(php|m?js)$/.test(f)).map((f) => readFileSync(f, 'utf8')).join('\n'), report, Object.keys(config.commands ?? {})));
     await check('Final check passed, no bugs left', () => [...(/^Final check:\s*pass\b/im.test(report) ? [] : ['test-report.md does not say "Final check: pass"']), ...openBugs(report)]);
     await check('Work is saved in Git, secrets are not', () => {
         const changed = run('git status --porcelain').split('\n').filter((line) => line && !/docs\/ship\/(BOARD|GATE)\.md/.test(line));

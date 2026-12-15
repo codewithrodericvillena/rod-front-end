@@ -17,7 +17,7 @@ How records are kept apart (branch, department, owner), and who may see across t
 For each record: who creates it, its states, who moves it, what never changes afterwards, when it is archived, how duplicates are prevented.
 
 ## Requirements
-One heading per requirement, so scripts can match it to a test. Add "(by eye)" to the heading only when no test can decide it.
+One heading per requirement, so scripts can match it to a test. Add "(by eye)" to the heading only when no test can decide it, and "(by check: backup)" or "(by check: speed)" when that command of the gate proves it.
 
 ### R01 FILL_IN short name
 Who may do it: ...

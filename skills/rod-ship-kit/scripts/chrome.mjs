@@ -1,6 +1,7 @@
 // Drives the installed Chrome over its DevTools protocol. Node only, no packages.
 // Used by screens.mjs and by the tester for steps in a real browser.
 import { spawn } from 'node:child_process';
+import { createHmac } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -24,6 +25,15 @@ async function until(check, what, ms = 15000) {
         if (value) return value;
     }
     throw new Error(`Timed out waiting for ${what}`);
+}
+
+// The six numbers an authenticator app shows for this secret (RFC 6238).
+export function totp(secret, seconds = Date.now() / 1000) {
+    const bits = [...secret.toUpperCase().replace(/[^A-Z2-7]/g, '')].map((letter) => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'.indexOf(letter).toString(2).padStart(5, '0')).join('');
+    const step = Buffer.alloc(8);
+    step.writeBigUInt64BE(BigInt(Math.floor(seconds / 30)));
+    const hash = createHmac('sha1', Buffer.from(bits.match(/.{8}/g).map((byte) => parseInt(byte, 2)))).update(step).digest();
+    return String((hash.readUInt32BE(hash.at(-1) & 15) & 0x7fffffff) % 1e6).padStart(6, '0');
 }
 
 export async function openBrowser() {

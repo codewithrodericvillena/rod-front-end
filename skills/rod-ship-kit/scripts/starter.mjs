@@ -2,7 +2,7 @@
 // Puts the kit's safety files into a new Laravel project and wires them up.
 // Never overwrites your work: it changes a file only when it still has Laravel's own starting content.
 //   node starter.mjs <project> --db my_system [--driver mysql]
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -11,6 +11,27 @@ const { values, positionals } = parseArgs({ allowPositionals: true, options: { d
 const project = resolve(positionals[0] ?? '.');
 const assets = fileURLToPath(new URL('../assets/laravel/', import.meta.url));
 const stop = (message) => { console.error(`Stopped: ${message}`); process.exit(1); };
+
+// Composer refuses a folder that already holds the plan. So Laravel is installed in laravel-new and moved up here.
+// What the project already has stays, such as its own CLAUDE.md.
+const fresh = join(project, 'laravel-new');
+if (existsSync(join(fresh, 'composer.json')) || existsSync(join(fresh, 'vendor'))) {
+    for (const name of readdirSync(fresh)) {
+        const [from, to] = [join(fresh, name), join(project, name)];
+        try {
+            if (existsSync(to)) throw new Error('merge');
+            renameSync(from, to);
+        } catch { // already there, or a virus scanner holds the folder: copy what is missing
+            cpSync(from, to, { recursive: true, force: false });
+        }
+    }
+    try {
+        rmSync(fresh, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+    } catch {
+        console.log('note     delete the folder laravel-new yourself, Windows still holds a file in it');
+    }
+    console.log('moved    Laravel from laravel-new into the project');
+}
 
 if (!existsSync(join(project, 'artisan'))) stop(`${project} is not a Laravel project.`);
 if (!/^[a-z][a-z0-9_]{1,40}$/.test(values.db ?? '')) stop('give the database name with --db, small letters, numbers and _ only.');
