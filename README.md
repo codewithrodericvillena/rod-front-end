@@ -1,130 +1,193 @@
-# rod-front-end
+# Rod Ship Kit
 
-**Clean, flat, responsive front ends for Laravel with Bootstrap 5.3, and for Next.js and React with Tailwind CSS 4.**
+**A team of AI agents that plans, builds, tests and documents Laravel web systems, and keeps going until a real quality gate passes.**
 
-A skill for AI coding tools, including [Claude Code](https://claude.com/claude-code) and [Google Antigravity](https://antigravity.google). It plans the design before writing the code, builds the page with reusable components, and then measures the finished page against real design rules.
+You describe the system in your own words and approve one plan. [Claude Code](https://claude.com/claude-code) then works as seven roles: project manager, business analyst, system architect, UI/UX designer, developer, tester and documentation writer. Scripts decide when the work is finished, not the AI.
 
-![The demo page on a desktop and on a phone](docs/main.png)
+The kit includes **rod-front-end**, a design skill for Laravel with Bootstrap and for Next.js or React with Tailwind. It works [on its own](#rod-front-end-the-design-skill) too.
+
+![The admin panel in light and dark mode, and on a phone](docs/admin.png)
 
 ## Contents
 
-- [Why](#why)
-- [Features](#features)
+- [How it works](#how-it-works)
+- [The team](#the-team)
+- [What "finished" means](#what-finished-means)
+- [What has been tested](#what-has-been-tested)
 - [Requirements](#requirements)
 - [Install](#install)
-- [Use it with any AI](#use-it-with-any-ai)
-- [Quick start](#quick-start)
-- [Components](#components)
-- [Colors and fonts](#colors-and-fonts)
-- [Text on images](#text-on-images)
-- [Design rules](#design-rules)
-- [Check a page](#check-a-page)
+- [Build a system](#build-a-system)
+- [Cost and limits](#cost-and-limits)
+- [Other AI tools](#other-ai-tools)
+- [rod-front-end, the design skill](#rod-front-end-the-design-skill)
 - [Project structure](#project-structure)
-- [Browser support](#browser-support)
 - [Troubleshooting](#troubleshooting)
 - [Credits](#credits)
 - [License](#license)
 
-## Why
+## How it works
 
-Most pages look unprofessional for the same few reasons: small text, too many colors, unreadable text on photos and no breathing room. These problems have known answers with real numbers. This skill puts those answers into a workflow:
+1. **Plan.** The analyst writes numbered requirements, the architect designs the data and the access rules, and the designer plans the screens.
+2. **You approve once.** You see a short plan and all open questions in one message.
+3. **Loop.** For every task the developer builds it with tests, then the tester tries to break it. Failed work goes back. After two failed tries a stronger model takes over. After three, the task is marked blocked and the team continues with what it can do.
+4. **Finish.** The guides are written, the whole system is checked again, and the gate runs.
 
-1. **Design first.** Decide the goal, the main action, one color, one font and the reading order.
-2. **Build second.** Use the ready components and your framework, with as little custom CSS as possible.
-3. **Check last.** Measure the page at five screen widths and fix what fails.
+The plan, the task board, the decisions and the bugs are normal files in `docs/ship/` of your project. If a session ends or you reach a usage limit, say "continue" and the work goes on from the board.
 
-## Features
+Nothing is pushed, deployed or paid for without your yes.
 
-- **Two stacks, one skill.** It looks at your project and uses the right guide. It never mixes Bootstrap and Tailwind.
-- **One setup command.** Downloads the font, the icons and everything else the theme needs into the project.
-- **No CDN.** Everything is served from your own site.
-- **Six components**, in Blade and in React, for page shells, heroes, sections, features, form fields and testimonials.
-- **Recipes** for landing pages, login, dashboards, tables, product cards, empty states and dark mode.
-- **Readable colors by default.** Pick any color and the theme works out a button and link shade with at least 4.5:1 contrast.
-- **A page audit** that reports small text, long lines, weak contrast, sideways scrolling and more.
-- **Not tied to one AI.** Plain Markdown in the open [Agent Skills](https://agentskills.io) format, with no model-specific features.
-- **Respects your design.** On a site that already has its own look, it improves the page and keeps your colors, fonts and components.
-- **Safe to run.** Setup never overwrites a file you already have.
+## The team
+
+| Role | Model | What it does |
+|---|---|---|
+| Project manager | Your main session, Opus recommended | Talks to you, splits the work, runs the loop, commits |
+| Business and system analyst | Opus | Users, rules, permissions, requirements that can be tested |
+| System design architect | Opus | Database, modules, security risks, speed |
+| UI/UX designer | Opus | Screens and their states, reviews the finished pages |
+| Developer | Sonnet, Opus on the third try | Builds one task at a time, with tests |
+| Tester | Sonnet, Opus for the final check | Tries to break it, never edits the application |
+| Documentation writer | Sonnet | Install, deploy, user and administrator guides |
+
+The agents use the names `opus` and `sonnet`, so they follow new versions by themselves.
+
+## What "finished" means
+
+Only `gate.mjs` can set a project to done. It runs these checks:
+
+- every task is done, and every requirement has a test
+- all tests, Larastan, Pint and the production build pass
+- every address needs a login unless it is on the public list
+- no known weaknesses in Composer and npm packages
+- a backup is made, **restored**, and compared table by table
+- lists are measured with 100,000 rows: under 500 ms and no query repeated in a loop
+- every page is measured at five sizes, in light and dark mode
+- the guides are complete, no bug above "low" is open, and no secrets are in Git
+
+The tester's checklist adds what a script cannot judge: two people saving at the same moment, records of another branch, wrong files, and wrong steps. It is in [enterprise-checklist.md](skills/rod-ship-kit/references/enterprise-checklist.md).
+
+## What has been tested
+
+Results so far, including what is missing.
+
+| Test | Result |
+|---|---|
+| **Finding hidden bugs.** A small Laravel app with 8 serious hidden bugs and passing tests, given to the tester without a hint | Found 8 of 8, twice. It listed 30 and 26 problems in total, also real ones nobody had planted. |
+| **The loop.** Real Claude Code sessions | Continues when a session stops early, waits while an agent works, works around a blocked task, stops to ask |
+| **Agent models** | Confirmed: Opus as project manager, Sonnet as developer and tester |
+| **Backup and restore** on MariaDB | Restored copy identical. A deliberately broken backup is noticed. |
+| **Speed check** with 100,000 rows | Works, and catches a repeated query |
+| **Admin panel** | 0 problems in 20 measurements, 320 to 1440px, light and dark |
+| **rod-front-end** | Setup gives the same files as before the kit, for Laravel and Next.js |
+| **A complete system from one paragraph** | **Not finished yet.** Three test systems are planned; the first is being planned. |
+
+So the parts are tested, but the kit has not yet delivered a whole system from start to finish. Review what it builds before real people depend on it. It does not replace a professional security test.
 
 ## Requirements
 
-One of these projects:
+- A recent [Claude Code](https://claude.com/claude-code) (tested with 2.1.347), with access to Opus and Sonnet
+- PHP 8.4 or newer, Composer, Node.js 22 or newer, Git
+- MySQL or MariaDB
+- Chrome or Edge, for measuring the pages
 
-- **Laravel** 9.19 or newer, using Vite
-- **Next.js** (App Router) or **Vite React**, with Tailwind CSS 4
-
-And:
-
-- Node.js 20 or newer
-- Any AI tool you like. The setup script, theme and components also work without one.
+On Windows with XAMPP, check `php -v` first. An old PHP is often the first one found. [Laravel Herd](https://herd.laravel.com) is an easy way to get a new one.
 
 ## Install
 
-Pick your tool and run its command. They work in PowerShell, macOS and Linux.
-
-**Claude Code**, for all your projects:
+In Claude Code:
 
 ```
-git clone https://github.com/codewithrodericvillena/rod-front-end.git "$HOME/.claude/skills/rod-front-end"
+/plugin marketplace add codewithrodericvillena/rod-ship-kit
+/plugin install rod-ship-kit@rod-ship-kit
 ```
 
-**Google Antigravity** (app, IDE and CLI), for all your projects:
+Start a new session afterwards. To update later, run this in a terminal:
 
 ```
-git clone https://github.com/codewithrodericvillena/rod-front-end.git "$HOME/.gemini/config/skills/rod-front-end"
+claude plugin marketplace update rod-ship-kit
+claude plugin update rod-ship-kit@rod-ship-kit
 ```
 
-**Codex, Cursor, GitHub Copilot, OpenCode, Antigravity and others**, for one project. Run it from the project folder:
+**You had `rod-front-end` before?** The repository has a new name and the skill moved to `skills/rod-front-end`. Delete your old copy and install again as shown here or under [Other AI tools](#other-ai-tools). Projects you already built with it keep working.
+
+## Build a system
+
+Open an empty folder in Claude Code, choose Opus, and describe what you need:
+
+> Use rod-ship-kit to build a booking system for a dental clinic with two branches. Patients are registered at the desk, dentists see only their own day, and the owner wants a report every month.
+
+Write it the way you would tell a person: who uses it, what they do now, and what goes wrong. The analyst asks about the rest.
+
+To go on later, open the same folder and say:
+
+> continue
+
+To stop for a while, say "pause".
+
+## Cost and limits
+
+- Agents use far more of your plan than a normal chat. In our tests, one careful test of a small app took 40 minutes and about 3.30 US dollars at API prices. A whole system is many times that and can take several sessions.
+- It is made for Laravel with Blade, Bootstrap and MySQL or MariaDB. Other frameworks may follow.
+- One developer works at a time, because coding steps depend on each other.
+- Some things need real people: user ratings, legal questions, a professional security test, and other browsers than Chrome and Edge.
+
+## Other AI tools
+
+Copy both skills and the AI plays the roles one after another. There are no separate agents and no automatic loop, so say "continue" after each step.
 
 ```
-git clone https://github.com/codewithrodericvillena/rod-front-end.git .agents/skills/rod-front-end
+git clone https://github.com/codewithrodericvillena/rod-ship-kit.git "$HOME/rod-ship-kit"
 ```
 
-Start a new session afterwards so the skill is picked up. To update it later, run `git pull` inside the folder you cloned.
+Then copy the two folders inside `skills` into the place where your tool looks for skills:
 
-If you commit your project to Git, delete the `.git` folder inside the copy first, or Git will treat it as a separate repository.
+| Tool | For one project | For all projects |
+|---|---|---|
+| Google Antigravity | `.agents/skills` | `~/.gemini/config/skills` |
+| OpenAI Codex | `.agents/skills` | `~/.agents/skills` |
+| GitHub Copilot | `.agents/skills` | `~/.copilot/skills` |
+| OpenCode | `.agents/skills` | `~/.config/opencode/skills` |
+| Cursor | `.agents/skills` | `~/.cursor/skills` |
 
-## Use it with any AI
+These folders can change. If a tool does not find the skills, check its own documentation. What has been tried:
 
-| Tool | Project folder | Folder for all projects | Tested |
-|---|---|---|---|
-| Claude Code | `.claude/skills` | `~/.claude/skills` | Yes |
-| Google Antigravity | `.agents/skills` | `~/.gemini/config/skills` | Yes, with the Antigravity CLI |
-| OpenAI Codex | `.agents/skills` | `~/.agents/skills` | Not yet |
-| GitHub Copilot | `.agents/skills` | `~/.copilot/skills` | Not yet |
-| OpenCode | `.agents/skills` | `~/.config/opencode/skills` | Not yet |
-| Cursor | `.agents/skills` | `~/.cursor/skills` | Not yet |
+| Tool | Team and loop | rod-front-end |
+|---|---|---|
+| Claude Code | Yes | Tested |
+| Google Antigravity | One role after another, not tested yet | Tested with the Antigravity CLI |
+| Codex, GitHub Copilot, OpenCode, Cursor | One role after another, not tested yet | Not tested yet |
 
-"Yes" means the tool found the skill by itself and built a Laravel page with it. The React and Tailwind side is newer: its theme, components and code samples are tested, but not yet a whole page built by each tool.
+A chat window without skills also works for design: paste [SKILL.md](skills/rod-front-end/SKILL.md) and the recipes for your stack, then describe your page.
 
-Folders come from each tool's documentation or the [Skills CLI list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) and can change. If a tool does not find the skill, check its own documentation.
+---
 
-**A tool without skills, or a chat window** such as ChatGPT, Gemini or a local model: attach or paste `SKILL.md` and the recipes for your stack (`references/laravel-bootstrap.md` or `references/react-tailwind.md`), then describe your page. The AI gives you the commands and files, and you run them yourself.
+## rod-front-end, the design skill
 
-Any model can follow the instructions, but stronger models give better pages. [Check the page](#check-a-page) whichever one you use.
+**Clean, flat, responsive front ends for Laravel with Bootstrap 5.3, and for Next.js and React with Tailwind CSS 4.** It decides the design first, builds the page with reusable components, and then measures the result against real design rules.
 
-## Quick start
+![The demo page on a desktop and on a phone](docs/main.png)
+
+- **Two stacks, one skill.** It looks at your project and never mixes Bootstrap and Tailwind.
+- **One setup command,** and everything is served from your own site. No CDN.
+- **Readable colors by default.** Pick any color and the theme works out shades with at least 4.5:1 contrast.
+- **Respects your design.** On a site that has its own look, it improves the page and keeps your colors and fonts.
+- **Safe to run.** Setup never overwrites a file you already have.
+
+It needs Laravel 9.19 or newer with Vite, or Next.js (App Router) or Vite React with Tailwind CSS 4, and Node.js 20 or newer.
 
 ### With an AI tool
 
-Open your project and describe the page:
-
 > Use rod-front-end to build a landing page for my bakery. Green, friendly, main action is "Order online".
-
-> Make my login and register pages look clean and work on phones.
 
 > Redesign this dashboard. It looks crowded.
 
 > Use rod-front-end to improve my portfolio. Keep my colors and fonts.
 
-In a new project the AI runs the setup first. Then it builds the page and checks it.
-
 ### By hand
 
-From your project folder. The same command works for both stacks. Change the path if you installed the skill somewhere else:
+Run this from your project folder. Change the path to where the kit is:
 
 ```
-node "$HOME/.claude/skills/rod-front-end/scripts/setup.mjs" . --color "belize hole" --font lato --demo
+node "$HOME/rod-ship-kit/skills/rod-front-end/scripts/setup.mjs" . --color "belize hole" --font lato --demo
 ```
 
 | Option | What it does | Default |
@@ -132,18 +195,20 @@ node "$HOME/.claude/skills/rod-front-end/scripts/setup.mjs" . --color "belize ho
 | `--color` | A color name from the list below, or a `#rrggbb` code in quotes | `belize hole` |
 | `--font` | One of the eight fonts below | `lato` |
 | `--demo` | Adds a sample page that shows every component | off |
+| `--admin` | Laravel: adds the admin panel with side menu, tables, filters, numbers and dark mode | off |
 
-To see the demo, run `npm run dev` and open `/rod-demo`. In Laravel, start the server too and first add this line to `routes/web.php`:
+To see the demo, run `npm run dev` and open `/rod-demo`. In Laravel, first add the pages to `routes/web.php`:
 
 ```php
 Route::view('/rod-demo', 'rod-demo');
+Route::view('/rod-admin-demo', 'rod-admin-demo'); // with --admin
 ```
 
 In a new Next.js project, remove the starter styles and the Geist fonts as the setup tells you, or they override the theme. The demo page needs Next.js; Vite projects get everything else.
 
-## Components
+### Components
 
-The same parts exist for both stacks. In Laravel:
+In Laravel:
 
 ```blade
 <x-rod.layout title="Home" description="Fresh bread, ready when you are.">
@@ -188,10 +253,11 @@ In React:
 | `<x-rod.feature>` | `<Feature>` | An icon with a title and text, as a feature or a numbered step |
 | `<x-rod.field>` | `<Field>` | A form field with its label, help text and error message |
 | `<x-rod.quote>` | `<Quote>` | A testimonial |
+| `<x-rod.admin.*>` | | Admin panels: 14 components, explained in [admin-panels.md](skills/rod-front-end/references/admin-panels.md) |
 
-The files are copied into your project, so you can change them freely. Every option is in [laravel-bootstrap.md](references/laravel-bootstrap.md) and [react-tailwind.md](references/react-tailwind.md).
+The files are copied into your project, so you can change them freely. Every option is in [laravel-bootstrap.md](skills/rod-front-end/references/laravel-bootstrap.md) and [react-tailwind.md](skills/rod-front-end/references/react-tailwind.md).
 
-## Colors and fonts
+### Colors and fonts
 
 ![The same page in green, yellow, purple and red](docs/themes.png)
 
@@ -206,7 +272,7 @@ To change them later:
 - **Laravel:** edit `resources/scss/_rod-settings.scss`. A new font must also be installed, for example `npm install @fontsource/raleway`.
 - **React:** delete `rod-settings.css` next to your global CSS file and run the setup again with the new `--color` and `--font`. It works out the readable shades for you.
 
-## Text on images
+### Text on images
 
 ![Dark overlay, brand overlay, text in a box, blurred image and floor fade](docs/images.png)
 
@@ -219,7 +285,7 @@ To change them later:
 | `fade` | The photo is the star and the text can sit at the bottom |
 | `text` | The photo is already calm and dark behind the text |
 
-## Design rules
+### Design rules
 
 | Topic | Rule |
 |---|---|
@@ -233,50 +299,69 @@ To change them later:
 | Work screens | The most-used action is visible without scrolling, on phones and tablets |
 | Honesty | Reviews, deadlines and stock counts must come from real data |
 
-The full set, with the reasons, is in [references/design-rules.md](references/design-rules.md). Fonts, photos, icons and inspiration sites are in [references/resources.md](references/resources.md).
+The full set, with the reasons, is in [design-rules.md](skills/rod-front-end/references/design-rules.md). Fonts, photos, icons and inspiration sites are in [resources.md](skills/rod-front-end/references/resources.md).
 
-## Check a page
+### Check a page
 
 1. Open the page in your browser and open the developer console (F12).
-2. Paste the contents of [scripts/audit.js](scripts/audit.js) and press Enter.
+2. Paste the contents of [audit.js](skills/rod-front-end/scripts/audit.js) and press Enter.
 3. Fix what it lists, then repeat at 320, 375, 768, 1024 and 1440px wide.
 
 It cannot judge text on photos or whether a page is beautiful. Look at those yourself.
 
+### Browser support
+
+- **Laravel theme**, from Bootstrap 5.3: current Chrome, Edge, Firefox, Safari and Opera, iOS 12+ and Android 6+.
+- **Admin panel:** Chrome and Edge 111+, Firefox 121+ and Safari 16.2+.
+- **React theme**, from Tailwind CSS 4: Chrome 111+, Firefox 128+ and Safari 16.4+.
+
+Everything was tested in Chrome-based browsers: the Laravel demo on Laravel 13 from 320 to 2560px, the React pages on Next.js 15, Next.js 16 and Vite from 320 to 1440px. If you find a problem in Safari or Firefox, please open an issue.
+
+---
+
 ## Project structure
 
 ```
-rod-front-end/
-├── SKILL.md                  Instructions the AI follows
-├── references/
-│   ├── design-rules.md       Every rule, with numbers and reasons
-│   ├── laravel-bootstrap.md  Laravel components and page patterns
-│   ├── react-tailwind.md     React components, page patterns, existing designs
-│   └── resources.md          Fonts, colors, images, icons, inspiration
-├── scripts/
-│   ├── setup.mjs             Installs the theme into your project
-│   ├── palette.mjs           Works out readable shades (tested by palette.test.mjs)
-│   └── audit.js              Measures a page against the rules
-├── assets/                   Themes, components and demo pages for both stacks
-└── docs/                     Screenshots for this README
+rod-ship-kit/
+├── .claude-plugin/          What Claude Code needs to install the kit
+├── hooks/                   Keeps the loop going while the board says "running"
+├── skills/
+│   ├── rod-ship-kit/
+│   │   ├── SKILL.md         The project manager's playbook
+│   │   ├── agents/          The six other roles
+│   │   ├── references/      Building, security checklist, deployment, evaluation
+│   │   ├── templates/       Board, requirements, architecture, design, test report
+│   │   ├── scripts/         Loop, gate, page measuring, project starter, and their tests
+│   │   └── assets/laravel/  Access test, backup, speed check, security headers and more
+│   └── rod-front-end/
+│       ├── SKILL.md         Instructions for design work
+│       ├── references/      Design rules, Laravel, React, admin panels, resources
+│       ├── scripts/         Setup, color shades, page audit
+│       └── assets/          Themes, components and demo pages
+└── docs/                    Screenshots for this README
 ```
 
-## Browser support
-
-- **Laravel theme**, from Bootstrap 5.3: current Chrome, Edge, Firefox, Safari and Opera, iOS 12+ and Android 6+.
-- **React theme**, from Tailwind CSS 4: Chrome 111+, Firefox 128+ and Safari 16.4+.
-
-Internet Explorer is not supported.
-
-The Laravel demo was tested on Laravel 13 at widths from 320 to 2560px, and the React pages on Next.js 15, Next.js 16 and Vite from 320 to 1440px, in light and dark mode. All of this was in Chrome-based browsers. If you find a problem in Safari or Firefox, please open an issue.
+To check the kit after changing it, run `node --test` in `skills/rod-ship-kit/scripts` and `claude plugin validate .` in the main folder.
 
 ## Troubleshooting
 
-**The AI does not use the skill**
-Start a new session, check that `SKILL.md` is directly inside the `rod-front-end` folder, and name the skill in your request: "Use rod-front-end to...".
+**The team does not start**
+Start a new session after installing, then name it: "Use rod-ship-kit to...". `/plugin` shows whether it is switched on.
+
+**It keeps working when I want it to stop**
+Say "pause", or change `Status: running` to `Status: waiting` in `docs/ship/BOARD.md`.
+
+**It stopped in the middle**
+Usually a usage limit. Open the folder later and say "continue".
+
+**The backup check says `mysqldump` was not found**
+Set `DB_TOOLS_PATH` in `.env` to the folder that holds it, for example `C:/xampp/mysql/bin`.
+
+**The AI does not use the design skill**
+Name it in your request: "Use rod-front-end to...".
 
 **"Not a Laravel project, or a React project with Tailwind CSS"**
-Run the command from the project folder: the one with the `artisan` file, or with the `package.json` that lists `react` and `tailwindcss`.
+Run the setup from the project folder: the one with the `artisan` file, or with the `package.json` that lists `react` and `tailwindcss`.
 
 **"This project already has its own design"**
 Nothing is wrong and nothing was changed. The setup is only for new projects. Ask the AI to improve the pages with the design you have.
@@ -288,7 +373,7 @@ Remove the starter styles (`:root`, `@theme`, `body`) from your global CSS file 
 The project uses Laravel Mix. Move it to Vite first, or copy the rules and components by hand.
 
 **"Could not edit vite.config"** (Laravel)
-Add `'resources/scss/rod.scss'` and `'resources/js/rod.js'` to the `input` list yourself, then run the setup again.
+Add the files it names to the `input` list yourself, then run the setup again.
 
 **The page has no styling**
 Run `npm run dev` while you work, or `npm run build` before you deploy.
@@ -300,9 +385,9 @@ Both can stay. Pages that use `<x-rod.layout>` load only this theme. Do not mix 
 
 Created by [Roderic Villena](https://github.com/codewithrodericvillena).
 
-The design rules are notes from Jonas Schmedtmann's course *Amazing Web Design in 1 Hour: 25+ Guidelines*, written in my own words. The course slides are not included, and this project is not affiliated with the author.
+The design rules are notes from Jonas Schmedtmann's course *Amazing Web Design in 1 Hour: 25+ Guidelines*, written in my own words. The course slides are not included, and this project is not affiliated with the author. The admin panel rules come from the public guidelines of Carbon, Primer, PatternFly, Shopify, Tabler and Filament.
 
-Built on [Laravel](https://laravel.com), [Bootstrap](https://getbootstrap.com), [Bootstrap Icons](https://icons.getbootstrap.com), [Next.js](https://nextjs.org), [React](https://react.dev), [Tailwind CSS](https://tailwindcss.com), [Lucide](https://lucide.dev) and [Fontsource](https://fontsource.org).
+Built on [Laravel](https://laravel.com), [Bootstrap](https://getbootstrap.com), [Bootstrap Icons](https://icons.getbootstrap.com), [Next.js](https://nextjs.org), [React](https://react.dev), [Tailwind CSS](https://tailwindcss.com), [Lucide](https://lucide.dev), [Fontsource](https://fontsource.org), and packages by [Spatie](https://spatie.be).
 
 ## License
 

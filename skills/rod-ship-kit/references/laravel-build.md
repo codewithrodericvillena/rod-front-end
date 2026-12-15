@@ -62,6 +62,7 @@ Route::middleware('auth')->group(function () {
 Fortify does the work; the pages are yours.
 
 - Fortify opens many addresses at once (registration, password reset, passkeys). Keep only what you use in `features` of `config/fortify.php`, or call `Fortify::ignoreRoutes()` and list yours in `routes/web.php`. `AccessTest` shows what is open.
+- Laravel itself opens `/storage/{path}` for signed links to the private disk. Set `'serve' => false` for the `local` disk in `config/filesystems.php` unless you use `temporaryUrl()`.
 - Registration is off unless the requirements say people may sign up. Administrators create accounts with a temporary password and `must_change_password`.
 - Two-step login (`Features::twoFactorAuthentication`) is available to everyone and required for administrators. Test the whole path, including recovery codes.
 - Limit tries per account (Fortify) **and** per address (`throttle:20,1,login` on the login route).
@@ -129,6 +130,7 @@ Mail, big exports and reports run in a queue: `ShouldQueue`, `tries`, `backoff`,
 
 Each requirement number appears in a comment next to its test (`// R07`); the gate checks this.
 
+- Git does not keep empty folders. If you delete the example in `tests/Unit` and have no other unit test, take the `Unit` suite out of `phpunit.xml`, or `php artisan test` fails on every fresh copy.
 - **Access:** fill `tests/Feature/AccessTest.php`. It fails when a new address has no rule.
 - **Other branch:** for every address with a record in it, and for every form field that names a record.
 - **Rules:** allowed and refused, with what is in the database afterwards.
